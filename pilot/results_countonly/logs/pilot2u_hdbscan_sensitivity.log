@@ -1,0 +1,49 @@
+[P1    ] headline (corr0, g1, W24, K2)          ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P1    ] mild K2 (corr0.5, g0.75, W16, K2)      ward_sil=0.665 published=0.269 (noise 0.63, reassigned 0.423) best=0.560 [mcs=5 ms=1 eom manhattan] grid median 0.454
+[P1    ] mild K5 (corr0.5, g0.75, W16, K5)      ward_sil=0.461 published=0.097 (noise 0.70, reassigned 0.104) best=0.447 [mcs=3 ms=1 leaf euclidean] grid median 0.300
+[P1    ] SOC-budget (corr0.5, g0.5, W8, K5)     ward_sil=0.066 published=0.007 (noise 0.93, reassigned 0.017) best=0.072 [mcs=3 ms=1 leaf manhattan] grid median 0.052
+[P1    ] battery (corr0.75, g0.5, W8, K5)       ward_sil=0.051 published=-0.000 (noise 0.99, reassigned -0.000) best=0.051 [mcs=3 ms=1 leaf manhattan] grid median 0.031
+[P1    ] pessimistic (corr0.75,g0.5,W4,K5)      ward_sil=0.069 published=0.053 (noise 0.40, reassigned 0.056) best=0.079 [mcs=4 ms=3 eom euclidean] grid median 0.066
+[P2    ] corr=0.0                               ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P2    ] corr=0.5                               ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P2    ] corr=0.9                               ward_sil=0.979 published=0.980 (noise 0.02, reassigned 0.980) best=0.981 [mcs=2 ms=1 eom euclidean] grid median 0.980
+[P2    ] corr=0.99                              ward_sil=0.676 published=0.680 (noise 0.32, reassigned 0.680) best=0.686 [mcs=3 ms=1 eom manhattan] grid median 0.680
+[P2    ] corr=1.0                               ward_sil=-0.008 published=0.000 (noise 1.00, reassigned 0.000) best=0.006 [mcs=4 ms=3 eom manhattan] grid median -0.001
+[P3    ] gamma=1.0 K=2                          ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P3    ] gamma=0.75 K=2                         ward_sil=0.974 published=0.830 (noise 0.12, reassigned 0.913) best=0.942 [mcs=4 ms=1 eom euclidean] grid median 0.901
+[P3    ] gamma=0.5 K=2                          ward_sil=0.570 published=0.077 (noise 0.85, reassigned 0.182) best=0.371 [mcs=4 ms=1 eom euclidean] grid median 0.234
+[P3    ] gamma=0.25 K=2                         ward_sil=0.038 published=-0.000 (noise 0.98, reassigned 0.001) best=0.055 [mcs=4 ms=1 eom euclidean] grid median 0.034
+[P3    ] gamma=0.0 K=2                          ward_sil=-0.010 published=-0.000 (noise 0.99, reassigned -0.001) best=0.007 [mcs=5 ms=3 eom euclidean] grid median -0.001
+[P3    ] gamma=1.0 K=5                          ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P3    ] gamma=0.75 K=5                         ward_sil=0.909 published=0.396 (noise 0.21, reassigned 0.389) best=0.868 [mcs=3 ms=1 leaf euclidean] grid median 0.754
+[P3    ] gamma=0.5 K=5                          ward_sil=0.315 published=0.012 (noise 0.97, reassigned 0.009) best=0.258 [mcs=3 ms=1 leaf euclidean] grid median 0.149
+[P3    ] gamma=0.25 K=5                         ward_sil=0.047 published=-0.000 (noise 0.98, reassigned 0.000) best=0.036 [mcs=3 ms=1 leaf euclidean] grid median 0.018
+[P3    ] gamma=0.0 K=5                          ward_sil=0.012 published=0.000 (noise 0.94, reassigned 0.000) best=0.014 [mcs=6 ms=1 eom manhattan] grid median 0.004
+[P4    ] K=2 (M=24)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P4    ] K=3 (M=24)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P4    ] K=4 (M=24)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P4    ] K=5 (M=30)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P4    ] K=6 (M=36)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P4    ] K=8 (M=48)                             ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P5    ] W=4 K=5                                ward_sil=0.753 published=0.732 (noise 0.05, reassigned 0.691) best=0.738 [mcs=6 ms=None eom manhattan] grid median 0.720
+[P5    ] W=8 K=5                                ward_sil=0.989 published=0.984 (noise 0.00, reassigned 0.982) best=0.986 [mcs=4 ms=None eom manhattan] grid median 0.985
+[P5    ] W=16 K=5                               ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P5    ] W=24 K=5                               ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P5    ] W=48 K=5                               ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 1.000
+[P6    ] no-structure K=2 (M=24)                ward_sil=0.008 published=-0.001 (noise 0.99, reassigned -0.001) best=0.007 [mcs=2 ms=1 eom euclidean] grid median 0.001
+[P6    ] no-structure K=3 (M=24)                ward_sil=-0.010 published=0.000 (noise 0.99, reassigned -0.000) best=0.009 [mcs=5 ms=3 eom manhattan] grid median 0.002
+[P6    ] no-structure K=5 (M=30)                ward_sil=0.008 published=0.000 (noise 0.96, reassigned 0.002) best=0.005 [mcs=2 ms=1 eom euclidean] grid median -0.003
+[P6    ] no-structure K=8 (M=48)                ward_sil=0.002 published=-0.000 (noise 0.91, reassigned 0.001) best=0.005 [mcs=3 ms=1 leaf manhattan] grid median -0.000
+[C-sync] gamma=1.0 K=2 (M=240)                  ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 0.999
+[C-sync] gamma=0.75 K=2 (M=240)                 ward_sil=0.972 published=0.743 (noise 0.15, reassigned 0.984) best=0.859 [mcs=6 ms=1 eom euclidean] grid median 0.707
+[C-sync] gamma=0.5 K=2 (M=240)                  ward_sil=0.455 published=0.088 (noise 0.75, reassigned 0.671) best=0.212 [mcs=6 ms=1 eom euclidean] grid median 0.079
+[C-sync] gamma=0.25 K=2 (M=240)                 ward_sil=0.005 published=0.005 (noise 0.88, reassigned 0.031) best=0.010 [mcs=6 ms=1 leaf euclidean] grid median 0.005
+[C-sync] gamma=0.0 K=2 (M=240)                  ward_sil=-0.000 published=-0.000 (noise 0.77, reassigned 0.000) best=0.001 [mcs=5 ms=1 leaf manhattan] grid median -0.000
+[C-sync] gamma=1.0 K=5 (M=300)                  ward_sil=1.000 published=1.000 (noise 0.00, reassigned 1.000) best=1.000 [mcs=2 ms=1 eom euclidean] grid median 0.999
+[C-sync] gamma=0.75 K=5 (M=300)                 ward_sil=0.938 published=0.648 (noise 0.21, reassigned 0.925) best=0.826 [mcs=6 ms=1 eom euclidean] grid median 0.641
+[C-sync] gamma=0.5 K=5 (M=300)                  ward_sil=0.051 published=0.035 (noise 0.74, reassigned 0.404) best=0.114 [mcs=6 ms=1 eom euclidean] grid median 0.041
+[C-sync] gamma=0.25 K=5 (M=300)                 ward_sil=0.011 published=0.003 (noise 0.82, reassigned 0.015) best=0.009 [mcs=5 ms=1 eom euclidean] grid median 0.006
+[C-sync] gamma=0.0 K=5 (M=300)                  ward_sil=0.000 published=0.000 (noise 0.77, reassigned 0.001) best=0.002 [mcs=5 ms=1 eom manhattan] grid median 0.000
+[C-mild] mild K2 (M=240)                        ward_sil=0.123 published=0.167 (noise 0.66, reassigned 0.655) best=0.243 [mcs=6 ms=None eom manhattan] grid median 0.038
+[C-mild] mild K5 (M=300)                        ward_sil=0.152 published=0.118 (noise 0.65, reassigned 0.713) best=0.232 [mcs=6 ms=1 eom manhattan] grid median 0.081
+saved -> results_countonly/pilot2u_hdbscan_sensitivity.json

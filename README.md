@@ -2,13 +2,20 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20785008.svg)](https://doi.org/10.5281/zenodo.20785008)
 
-This repository reproduces the experiments, figures, and tables in the paper **"Compliant Yet Exposed: A Passive Multi-Tenant Membership Side-Channel in DER Aggregation"** (Woowi Kim, 2026). Version 1.1 accompanies the revised manuscript.
+This repository reproduces the experiments, figures, and tables in the paper **"Compliant Yet Exposed: A Passive Multi-Tenant Membership Side-Channel in DER Aggregation"** (Woowi Kim, 2026). Version 1.2 accompanies the second revision of the manuscript.
 
 Preprint: https://ssrn.com/abstract=6973838
 Preprint DOI: 10.2139/ssrn.6973838
 Archived release: https://doi.org/10.5281/zenodo.20785008 (Zenodo; concept DOI, resolves to the latest version).
 
 The paper studies a passive timing side-channel in distributed energy resource (DER) aggregation. A network observer that never decrypts traffic can recover dispatch-pool co-membership from the timing of per-DER control messages, under conditions stated in the paper. The study is a simulation grounded in real TLS message sizes measured over a local loopback connection. No real grid, DER, or third-party traffic is involved.
+
+## What changed in version 1.2
+
+- **Two post hoc checks for the second review round.** `pilot2u_hdbscan_sensitivity.py` reruns HDBSCAN at the E7 points over 80 settings, with and without assigning each noise point to its nearest cluster, and with ten times as many DERs per pool (Supplementary Table S5). `pilot2v_silhouette_range.py` breaks down the E8 runs whose silhouette choice reached the top of its candidate range and reruns them with a wider range (Supplementary Table S6). Their design, `revision/design_R2_posthoc.md`, was frozen before they ran. Each script checks that it reproduces the stored E7 or E8 values it starts from and stops if any differs.
+- **Three diagnostics outside that design.** `pilot2w_r2_diagnostics.py` checks statements written after an internal review of the revision: the silhouette choices at the denser HDBSCAN points, how the 64-pool, 48-window results depend on the cap of 96, and which DER pairs the true-K and silhouette cuts group together at 3,072 DERs (Supplementary Tables S5 and S6). It reproduces the stored values it starts from and stops if any differs.
+
+No result file of version 1.1 changed.
 
 ## What changed in version 1.1
 
@@ -30,7 +37,7 @@ pilot/                       experiments and their saved outputs
                                defense factorial, command-emission loop)
   verify_results.py            re-run and compare every fast result file, both observers
 figures/                     figure generators and the rendered data figures (figs/)
-revision/                    design files, hashes, reports, and diagnostics of the revision
+revision/                    design files, hashes, reports, and diagnostics of the two revisions
 supplementary/               the E8 configuration file of the paper's supplementary material (CSV)
 requirements.txt, Makefile   dependencies and shortcuts
 LICENSE, CITATION.cff        license and citation metadata
@@ -73,9 +80,10 @@ make experiments            # fast experiments, both observers (minutes)
 make e8                     # E8 for the downlink observer (hours)
 make e8-bidirectional       # E8 for the bidirectional variant (hours)
 make measurements           # TLS sizes, loopback capture, command-emission loop
+make posthoc-r2             # post hoc checks of the second revision (under an hour on 18 cores)
 ```
 
-Without `make`, run a script from `pilot/`; for the paper's observer, set the variables first, for example `CYE_FEATURES=count CYE_RESULTS=results_countonly python pilot2k_ari_curves.py`. E8 appends one line per run to `pilot2s_scale.jsonl` and skips runs already recorded there; to recompute it from scratch, point `CYE_RESULTS` at an empty folder. `make measurements` replaces the stored capture and measurements with a new loopback run, whose timestamps and certificate differ.
+Without `make`, run a script from `pilot/`; for the paper's observer, set the variables first, for example `CYE_FEATURES=count CYE_RESULTS=results_countonly python pilot2k_ari_curves.py`. E8 appends one line per run to `pilot2s_scale.jsonl` and skips runs already recorded there; to recompute it from scratch, point `CYE_RESULTS` at an empty folder. `make measurements` replaces the stored capture and measurements with a new loopback run, whose timestamps and certificate differ. `pilot2v_silhouette_range.py` reads the stored E8 runs, appends each of its own runs to `pilot2v_silhouette_range.runs.jsonl`, and skips runs already there; delete that file to recompute every run. Its largest runs need about 21 GB of memory each and run one at a time. `pilot2w_r2_diagnostics.py` takes under a minute.
 
 ## Which script produces which result
 
@@ -92,6 +100,9 @@ Section, figure, and table numbers refer to the revised paper.
 | `pilot2n_drift.py` | patient observer under drift and membership churn | Fig. 9 |
 | `pilot2r_unknown_k.py` | E7, recovery without the pool count | Table 6, Supplementary Table S2 |
 | `pilot2s_scale.py`, `pilot2t_scale_analysis.py`, `pilot2s_verify.py` | E8, fleets of 24 to 49,152 DERs; clustering cost | Fig. 10, Section 6.4, Supplementary Tables S3 and S4 |
+| `pilot2u_hdbscan_sensitivity.py` | post hoc: HDBSCAN settings, noise reassignment, denser pools | Section 6.4, Supplementary Table S5 |
+| `pilot2v_silhouette_range.py` | post hoc: silhouette choices at the top of the candidate range, and a wider range | Section 6.4, Supplementary Table S6 |
+| `pilot2w_r2_diagnostics.py` | diagnostics outside the R2 design: silhouette choices at denser pools, dependence on the cap, pair count at 3,072 DERs | Section 6.4, Supplementary Tables S5 and S6 |
 | `pilot2c_sensitivity.py` | background contamination, both standardizations | Fig. 11 |
 | `pilot2q_defense_factorial.py` | defense by attacker-feature factorial | Fig. 12 |
 | `pilot2b_correlation.py`, `pilot2d_within_pool.py` | correlation and within-pool sweeps (accuracy) | Supplementary Table S1 |
@@ -103,6 +114,7 @@ Section, figure, and table numbers refer to the revised paper.
 ## The revision folder
 
 - `prereg_E7_E8.md`, `prereg_amendment1_count_only.md`, `prereg_amendment1a_scope.md`: the E7 and E8 design and the two amendments that moved the paper's results to the downlink observer, each written and frozen before the runs it governs. They are working records written with AI assistance, as declared in the paper, and were not deposited in an external registry. They are published unchanged; `SHA256SUMS` lists their hashes (`cd revision && shasum -a 256 -c SHA256SUMS`).
+- `design_R2_posthoc.md`: the design of the two post hoc checks of the second revision, frozen before they ran; its hash is also in `SHA256SUMS`.
 - `amendment1_regression_report.json`: before the downlink re-run, the modified scripts reproduced every stored result field with the original features.
 - `precision_regen_report.json`, `precision_regen_pilot2L_report.json`: the six-decimal regeneration, with every new value inside the rounding interval of the stored one. The direction ablation shares the ARI routine whose rounding changed and was regenerated the same way.
 - `diagnostics/`: post hoc checks cited in the paper and its supplementary material (per-seed details of E7, every E8 number in the text, a full-precision re-run of one E8 configuration, the TLS records read off the loopback capture, and the count-only diagnostic disclosed in amendment 1), each with its output.

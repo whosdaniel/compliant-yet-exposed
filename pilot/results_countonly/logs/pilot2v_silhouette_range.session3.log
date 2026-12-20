@@ -1,0 +1,353 @@
+extended runs: 1007 in all, 775 already done, 232 to run
+  25/223 done (M up to 12288)
+  50/223 done (M up to 12288)
+  75/223 done (M up to 12288)
+  100/223 done (M up to 12288)
+  125/223 done (M up to 12288)
+  150/223 done (M up to 12288)
+  175/223 done (M up to 12288)
+  200/223 done (M up to 12288)
+  223/223 done (M up to 12288)
+  9/9 done (M up to 49152)
+{
+ "runs": 10440,
+ "hits": 942,
+ "hits_at_96": 833,
+ "hits_at_half_M": 109,
+ "by_condition": [
+  [
+   "adverse",
+   935
+  ],
+  [
+   "favorable",
+   7
+  ]
+ ],
+ "by_W": [
+  [
+   12,
+   637
+  ],
+  [
+   24,
+   143
+  ],
+  [
+   48,
+   88
+  ],
+  [
+   6,
+   66
+  ],
+  [
+   96,
+   8
+  ]
+ ],
+ "by_M": [
+  [
+   12288,
+   49
+  ],
+  [
+   1536,
+   149
+  ],
+  [
+   192,
+   26
+  ],
+  [
+   24,
+   47
+  ],
+  [
+   3072,
+   109
+  ],
+  [
+   384,
+   221
+  ],
+  [
+   48,
+   38
+  ],
+  [
+   6144,
+   113
+  ],
+  [
+   768,
+   166
+  ],
+  [
+   96,
+   24
+  ]
+ ],
+ "by_K": [
+  [
+   16,
+   150
+  ],
+  [
+   2,
+   140
+  ],
+  [
+   32,
+   155
+  ],
+  [
+   4,
+   142
+  ],
+  [
+   64,
+   209
+  ],
+  [
+   8,
+   146
+  ]
+ ],
+ "hit_runs": {
+  "true_k_ari": 0.21105,
+  "estimated_k_ari": 0.093834,
+  "true_k_ari_below_0.5": 874,
+  "true_k_ari_at_least_0.9": 6
+ },
+ "other_runs_same_configs": {
+  "n": 1138,
+  "true_k_ari": 0.334621,
+  "estimated_k_ari": 0.269738
+ },
+ "runs_in_configs_without_hits": {
+  "n": 8360,
+  "true_k_ari": 0.81826,
+  "estimated_k_ari": 0.805026
+ }
+}
+{
+ "cap_hits_M_ge_384": {
+  "n": 807,
+  "moved_above_96": 804,
+  "at_extended_top": 304,
+  "khat_extended_median": 384.0,
+  "ari_true_k_mean": 0.209065,
+  "ari_capped_mean": 0.092337,
+  "ari_extended_mean": 0.05017,
+  "ari_change_mean": -0.042167,
+  "ari_change_min": -0.338961,
+  "ari_change_max": 0.011111,
+  "ari_rose": 13,
+  "ari_fell": 791
+ },
+ "cap_hits_by_W": {
+  "W=6": {
+   "n": 12,
+   "moved_above_96": 10,
+   "at_extended_top": 0,
+   "khat_extended_median": 107.0,
+   "ari_true_k_mean": 0.516655,
+   "ari_capped_mean": 0.304669,
+   "ari_extended_mean": 0.304302,
+   "ari_change_mean": -0.000367,
+   "ari_change_min": -0.001746,
+   "ari_change_max": 0.000274,
+   "ari_rose": 3,
+   "ari_fell": 7
+  },
+  "W=12": {
+   "n": 568,
+   "moved_above_96": 568,
+   "at_extended_top": 291,
+   "khat_extended_median": 664.0,
+   "ari_true_k_mean": 0.175986,
+   "ari_capped_mean": 0.04194,
+   "ari_extended_mean": 0.018325,
+   "ari_change_mean": -0.023616,
+   "ari_change_min": -0.068619,
+   "ari_change_max": -8.9e-05,
+   "ari_rose": 0,
+   "ari_fell": 568
+  },
+  "W=24": {
+   "n": 133,
+   "moved_above_96": 133,
+   "at_extended_top": 1,
+   "khat_extended_median": 289.0,
+   "ari_true_k_mean": 0.220242,
+   "ari_capped_mean": 0.110938,
+   "ari_extended_mean": 0.050402,
+   "ari_change_mean": -0.060536,
+   "ari_change_min": -0.164505,
+   "ari_change_max": 0.00114,
+   "ari_rose": 1,
+   "ari_fell": 132
+  },
+  "W=48": {
+   "n": 86,
+   "moved_above_96": 86,
+   "at_extended_top": 12,
+   "khat_extended_median": 266.5,
+   "ari_true_k_mean": 0.330816,
+   "ari_capped_mean": 0.315351,
+   "ari_extended_mean": 0.170934,
+   "ari_change_mean": -0.144417,
+   "ari_change_min": -0.338961,
+   "ari_change_max": 0.011111,
+   "ari_rose": 8,
+   "ari_fell": 78
+  },
+  "W=96": {
+   "n": 8,
+   "moved_above_96": 7,
+   "at_extended_top": 0,
+   "khat_extended_median": 104.5,
+   "ari_true_k_mean": 0.60167,
+   "ari_capped_mean": 0.645378,
+   "ari_extended_mean": 0.627923,
+   "ari_change_mean": -0.017454,
+   "ari_change_min": -0.074123,
+   "ari_change_max": 0.00177,
+   "ari_rose": 1,
+   "ari_fell": 6
+  }
+ },
+ "cap_hits_by_M": {
+  "M=384": {
+   "n": 221,
+   "moved_above_96": 221,
+   "at_extended_top": 24,
+   "khat_extended_median": 176.0,
+   "ari_true_k_mean": 0.256155,
+   "ari_capped_mean": 0.111546,
+   "ari_extended_mean": 0.080541,
+   "ari_change_mean": -0.031005,
+   "ari_change_min": -0.145788,
+   "ari_change_max": 0.002471,
+   "ari_rose": 3,
+   "ari_fell": 218
+  },
+  "M=768": {
+   "n": 166,
+   "moved_above_96": 166,
+   "at_extended_top": 39,
+   "khat_extended_median": 356.0,
+   "ari_true_k_mean": 0.198837,
+   "ari_capped_mean": 0.08677,
+   "ari_extended_mean": 0.038456,
+   "ari_change_mean": -0.048314,
+   "ari_change_min": -0.205804,
+   "ari_change_max": -0.000997,
+   "ari_rose": 0,
+   "ari_fell": 166
+  },
+  "M=1536": {
+   "n": 149,
+   "moved_above_96": 149,
+   "at_extended_top": 7,
+   "khat_extended_median": 654.0,
+   "ari_true_k_mean": 0.22246,
+   "ari_capped_mean": 0.100254,
+   "ari_extended_mean": 0.039318,
+   "ari_change_mean": -0.060936,
+   "ari_change_min": -0.338961,
+   "ari_change_max": -0.000295,
+   "ari_rose": 0,
+   "ari_fell": 149
+  },
+  "M=3072": {
+   "n": 109,
+   "moved_above_96": 108,
+   "at_extended_top": 93,
+   "khat_extended_median": 768.0,
+   "ari_true_k_mean": 0.175007,
+   "ari_capped_mean": 0.069123,
+   "ari_extended_mean": 0.02651,
+   "ari_change_mean": -0.042612,
+   "ari_change_min": -0.305596,
+   "ari_change_max": 1e-05,
+   "ari_rose": 1,
+   "ari_fell": 107
+  },
+  "M=6144": {
+   "n": 113,
+   "moved_above_96": 111,
+   "at_extended_top": 102,
+   "khat_extended_median": 768.0,
+   "ari_true_k_mean": 0.171535,
+   "ari_capped_mean": 0.084644,
+   "ari_extended_mean": 0.043477,
+   "ari_change_mean": -0.041167,
+   "ari_change_min": -0.293092,
+   "ari_change_max": 0.011111,
+   "ari_rose": 3,
+   "ari_fell": 108
+  },
+  "M=12288": {
+   "n": 49,
+   "moved_above_96": 49,
+   "at_extended_top": 39,
+   "khat_extended_median": 768.0,
+   "ari_true_k_mean": 0.152914,
+   "ari_capped_mean": 0.069874,
+   "ari_extended_mean": 0.053943,
+   "ari_change_mean": -0.015931,
+   "ari_change_min": -0.037963,
+   "ari_change_max": 0.009221,
+   "ari_rose": 6,
+   "ari_fell": 43
+  }
+ },
+ "sample_non_hits": {
+  "n": 200,
+  "moved_above_96": 21,
+  "at_extended_top": 9,
+  "khat_extended_median": 16.0,
+  "ari_true_k_mean": 0.747313,
+  "ari_capped_mean": 0.735273,
+  "ari_extended_mean": 0.725464,
+  "ari_change_mean": -0.00981,
+  "ari_change_min": -0.333847,
+  "ari_change_max": 0.030888,
+  "ari_rose": 3,
+  "ari_fell": 18
+ },
+ "sample_non_hits_by_condition": {
+  "favorable": {
+   "n": 100,
+   "moved_above_96": 0,
+   "at_extended_top": 0,
+   "khat_extended_median": 8.0,
+   "ari_true_k_mean": 0.984333,
+   "ari_capped_mean": 0.984853,
+   "ari_extended_mean": 0.984853,
+   "ari_change_mean": 0.0,
+   "ari_change_min": 0.0,
+   "ari_change_max": 0.0,
+   "ari_rose": 0,
+   "ari_fell": 0
+  },
+  "adverse": {
+   "n": 100,
+   "moved_above_96": 21,
+   "at_extended_top": 9,
+   "khat_extended_median": 57.0,
+   "ari_true_k_mean": 0.510293,
+   "ari_capped_mean": 0.485694,
+   "ari_extended_mean": 0.466074,
+   "ari_change_mean": -0.01962,
+   "ari_change_min": -0.333847,
+   "ari_change_max": 0.030888,
+   "ari_rose": 3,
+   "ari_fell": 18
+  }
+ },
+ "m192_hits_not_extendable": 26
+}
+saved -> results_countonly/pilot2v_silhouette_range.json

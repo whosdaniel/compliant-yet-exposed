@@ -1,0 +1,7 @@
+extended runs: 1007 in all, 0 already done, 1007 to run
+  25/775 done (M up to 3072)
+  50/775 done (M up to 3072)
+  75/775 done (M up to 3072)
+  100/775 done (M up to 3072)
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/loky-4672-wmiq9oh8', '/loky-4672-c46j14o8', '/loky-4672-ybwboxdn', '/loky-4672-vn6wtz84', '/loky-4672-mxr4txeq'}
+  warnings.warn(

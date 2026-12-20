@@ -6,7 +6,7 @@ FAST = pilot2_command_channel pilot2b_correlation pilot2c_sensitivity pilot2d_wi
        pilot2m_psweep pilot2n_drift pilot2o_fig_ari pilot2r_unknown_k
 DOWN = CYE_FEATURES=count CYE_RESULTS=results_countonly
 
-.PHONY: install figures check check-e8 experiments experiments-downlink experiments-bidirectional e8 e8-bidirectional measurements all clean
+.PHONY: install figures check check-e8 experiments experiments-downlink experiments-bidirectional e8 e8-bidirectional measurements posthoc-r2 all clean
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -44,6 +44,11 @@ e8-bidirectional:
 # Replaces the stored TLS measurements, loopback capture, and command-emission record with a new loopback run.
 measurements:
 	cd pilot && for s in real_tls_measure real_socket_capture pilot2p_hil; do echo "== $$s"; $(PY) $$s.py || exit 1; done
+
+# Post hoc checks of the second revision (downlink observer); pilot2v resumes from pilot2v_silhouette_range.runs.jsonl.
+# pilot2w (diagnostics outside the design) reads the pilot2u and pilot2v results.
+posthoc-r2:
+	cd pilot && $(DOWN) $(PY) pilot2u_hdbscan_sensitivity.py && $(DOWN) $(PY) pilot2v_silhouette_range.py && $(DOWN) $(PY) pilot2w_r2_diagnostics.py
 
 all: experiments figures
 

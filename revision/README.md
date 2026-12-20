@@ -1,6 +1,6 @@
 # Revision records
 
-This folder documents the first-round revision of the paper.
+This folder documents the two revision rounds of the paper.
 
 The three design files were written and frozen before the runs they govern:
 
@@ -8,7 +8,9 @@ The three design files were written and frozen before the runs they govern:
 - `prereg_amendment1_count_only.md`: amendment 1, which moves the paper's results to the downlink observer (per-window record count).
 - `prereg_amendment1a_scope.md`: amendment 1a, which adds the temporal-shuffle control to that re-run.
 
-They are working records written with AI assistance, as declared in the paper. They were not deposited in an external registry. They are published unchanged so that their SHA-256 hashes, listed in the paper's supplementary material and in `SHA256SUMS`, can be checked:
+For the second round, `design_R2_posthoc.md` fixes the two post hoc checks that answer Reviewer 1's method questions (`pilot/pilot2u_hdbscan_sensitivity.py` and `pilot/pilot2v_silhouette_range.py`). It was frozen before either check ran. `pilot/pilot2w_r2_diagnostics.py` holds three later diagnostics that this design does not cover; the paper's supplementary material labels them as such.
+
+These files are working records written with AI assistance, as declared in the paper. They were not deposited in an external registry. They are published unchanged so that their SHA-256 hashes, listed in the paper's supplementary material and in `SHA256SUMS`, can be checked:
 
 ```
 shasum -a 256 -c SHA256SUMS      # or: sha256sum -c SHA256SUMS
