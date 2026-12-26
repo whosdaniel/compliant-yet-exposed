@@ -1,11 +1,10 @@
 """
-pilot2h_disaggregation.py — illustrative AGC disaggregation run (mechanism: asserted -> shown).
+pilot2h_disaggregation.py — illustrative AGC disaggregation run.
 
-This experiment demonstrates, rather than asserts, that a realistic
-disaggregation policy makes co-pool members share a per-DER command cadence within an award
-window (and that within-window SoC dropout is what physically pushes within-pool homogeneity
-gamma below 1). This is an emergent run, NOT a hand-set boolean schedule: per-DER command streams
-EMERGE from a state-of-charge-equalizing split of a real-shaped AGC trajectory.
+A state-of-charge-equalizing disaggregation policy makes co-pool members share a per-DER command cadence within
+an award window. The per-DER command streams EMERGE from splitting an AGC-like trajectory; no schedule is set by
+hand. SoC saturation under an equalizing split is shared across co-members, so it keeps within-pool homogeneity
+(gamma) high; gamma below 1 comes from member differences such as capacity and staggered membership.
 
 Model (model-grade, illustrative):
   - K pools, each awarded in a distinct subset of W windows (p_award). M DERs split across pools.
@@ -16,7 +15,7 @@ Model (model-grade, illustrative):
     the passive observable of the rest of the pilot. We then run the SAME clustering attack on these
     EMERGENT streams.
 Reports: (1) emergent within- vs cross-pool co-activity (is cadence shared within a pool?),
-         (2) emergent within-pool homogeneity gamma (1 - dropout-driven divergence),
+         (2) the share of awarded ticks on which a member is commanded,
          (3) co-membership recovery accuracy on the emergent streams (does the attack survive
              emergent rather than hand-set timing?).
 """
@@ -28,6 +27,7 @@ from scipy.spatial.distance import pdist
 from pilot2_command_channel import LAM_IDLE, SZ_ACT, SZ_IDLE, SZ_ACT_SD, SZ_IDLE_SD, SEEDS, _z, accuracy
 
 from pilot2_command_channel import observed_features  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
 
@@ -55,7 +55,7 @@ def serve_window(soc, e_cap, n_tick, rng, window_hours=1.0):
 
 
 def gen_emergent(M=24, K=2, W=24, p_award=0.5, n_tick=20, e_cap=4.0, seed=0):
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     pool_award = {k: (rng.random(W) < p_award) for k in range(K)}
     soc = rng.uniform(0.3, 0.7, M)
@@ -135,10 +135,8 @@ def main():
     print("  -> Within a pool, members serve the SAME disaggregated AGC trajectory, so their per-DER command")
     print("     cadence is highly correlated (shared cadence is EMERGENT, not assumed); across pools it is not.")
     print("     The attack recovers co-membership (1.0) from these emergent streams.")
-    print("  -> HONEST CORRECTION (sim refuted the naive intuition): SoC saturation under an equalizing split is")
-    print("     SHARED across co-members, so synchronized dropout keeps within-pool sync HIGH (supports gamma high")
-    print("     for genuine co-members). gamma<1 comes from member heterogeneity (capacity, staggered membership),")
-    print("     not from SoC dropout per se.")
+    print("  -> SoC saturation under an equalizing split is SHARED across co-members, so synchronized dropout keeps")
+    print("     within-pool sync HIGH. gamma<1 comes from member heterogeneity (capacity, staggered membership).")
     json.dump(out, open(os.path.join(RES, "pilot2h_disaggregation.json"), "w"), indent=2)
     print(f"saved -> {RES}/pilot2h_disaggregation.json")
 

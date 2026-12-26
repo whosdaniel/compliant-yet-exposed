@@ -1,172 +1,216 @@
-"""pilot2p_hil.py -- A1 grounding: a self-contained DISAGGREGATION CONTROL LOOP that emits real
-per-DER TLS commands, captured off real loopback sockets. Upgrades the "strong continuous-AGC
-command-down layer is modeled" caveat (Section 7.3) by showing A1 is realizable in a running stack.
+"""pilot2p_hil.py -- a self-contained disaggregation control loop over real sockets, with its traffic captured
+(assumption A1, Section 5.3 of the paper).
 
-WHAT IS REAL HERE:
-  - a controller takes an aggregate AGC trajectory and DISAGGREGATES it (state-of-charge-equalizing)
-    into one setpoint per DER per 4 s tick (A1a: central per-DER computation);
-  - each per-DER setpoint is sent as a real TLS 1.3 record over that DER's own loopback connection
-    (A1b: a distinct per-4s network message; A1d: per-DER flows are separable by connection);
-  - repeated/unchanged setpoints still emit a record (A1c: no batching/suppression in this build);
-  - per-DER, per-window command counts and inter-record timing are captured off the sockets.
+Every four seconds a controller splits an aggregate AGC value into one setpoint per DER, weighted by state of charge, and
+sends each setpoint as its own TLS 1.3 record over that DER's own loopback connection. The connections pass through a
+small logging relay. The ciphertext it forwards is written to results/control_loop_capture.pcap; read_capture() reads
+that file back and counts the command records of every connection per window.
 
-WHAT IS NOT CLAIMED (honesty / anti-tautology):
-  - This is an emulation, not a commercial DERMS; it shows A1 is REALIZABLE, not that any vendor does it.
-  - It deliberately does NOT recover co-membership. The award/pool schedule is set by us, so clustering
-    the capture would recover our own schedule (a tautology). Co-membership
-    recovery and the A2/A3 conditions stay in the Section 8 simulation (argued, not measured).
-  - Wall-clock cadence is COMPRESSED to keep the run short (4 s nominal -> TICK s); the per-DER message
-    structure, counts, and active/idle contrast are real; only the absolute period is scaled (labeled).
+  A1a  one controller computes the setpoint of every DER
+  A1b  each setpoint is its own message, once per tick
+  A1c  a setpoint that has not changed is sent again
+  A1d  every DER has its own connection in the capture
 
-Legal: all endpoints and traffic are ours, on 127.0.0.1. No third-party traffic is touched.
+The script sets the pools and their award windows, so the capture is not used to recover membership (Section 5.3).
+write_pcap() writes the IP and TCP headers; the TLS bytes are those that crossed the sockets.
+Loopback only, with our own endpoints.
+
+usage: python pilot2p_hil.py [TICK_SECONDS]
+The default tick is 4 (about four minutes). With any other tick the files go to a temporary folder.
 """
 from __future__ import annotations
-import ssl, socket, threading, time, json, os
+import json, os, socket, ssl, statistics, struct, sys, tempfile, threading, time
+from collections import defaultdict
 import numpy as np
 import real_tls_measure as R
-from real_socket_capture import ensure_cert, CERT, KEY
+from real_socket_capture import CERT, KEY, _ip_checksum, _tcp_checksum, ensure_cert
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results"); os.makedirs(RES, exist_ok=True)
-
-M = 8                      # DERs (each its own TLS connection)
-K = 2                      # pools (schedule set by us; NOT recovered from the capture)
+M = 8                      # DERs, each with its own TLS connection
+K = 2                      # pools
 W = 6                      # award windows
-TICKS_PER_WINDOW = 10      # 4 s setpoints per active window (compressed)
-TICK = 0.02               # compressed wall-clock per 4 s nominal tick
-P_AWARD = 0.5
-SETPOINT = R.PAYLOADS["setpoint (Modbus write)"]   # 12 B plaintext -> 34 B wire (measured)
-OVH = 22
+TICKS_PER_WINDOW = 10
+TICK = 4.0                 # seconds between setpoints
+SETPOINT = R.PAYLOADS["setpoint (Modbus write)"]   # 12 bytes, 34 on the wire
+RECORD = len(SETPOINT) + 22
 
 
 def soc_equalizing_setpoints(agc_value, soc):
-    """Disaggregate one aggregate AGC value across a pool's DERs, weighted by headroom (SoC)."""
-    w = soc / (soc.sum() + 1e-9)
-    return agc_value * w
+    """Split one aggregate AGC value across a pool's DERs, weighted by state of charge."""
+    return agc_value * soc / (soc.sum() + 1e-9)
 
 
-def sink_server(port, ready, stop):
+def modbus_write(transaction, value):
+    """The 12-byte Modbus/TCP register write of real_tls_measure.py, with this DER's setpoint in the register."""
+    adu = struct.pack(">HHHBBHH", transaction & 0xFFFF, 0, 6, 1, 6, 10, int(round(100 * value)))
+    assert len(adu) == len(SETPOINT)
+    return adu
+
+
+def controller_sink(listener, stop):
+    """TLS server that accepts every DER connection and reads until it closes."""
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); ctx.load_cert_chain(CERT, KEY)
-    ls = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    ls.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    ls.bind(("127.0.0.1", port)); ls.listen(M + 4); ls.settimeout(0.5); ready.set()
+    listener.settimeout(0.5)
 
-    def drain(tls):
+    def drain(raw):
         try:
-            while True:
-                if not tls.recv(4096):
-                    break
+            with ctx.wrap_socket(raw, server_side=True) as tls:
+                while tls.recv(4096):
+                    pass
         except OSError:
             pass
-        finally:
-            try: tls.close()
-            except OSError: pass
 
     while not stop.is_set():
         try:
-            conn, _ = ls.accept()
-            tls = ctx.wrap_socket(conn, server_side=True)
-            threading.Thread(target=drain, args=(tls,), daemon=True).start()
+            raw, _ = listener.accept()
         except socket.timeout:
             continue
         except OSError:
             break
-    ls.close()
+        raw.settimeout(None)
+        threading.Thread(target=drain, args=(raw,), daemon=True).start()
 
 
-def run():
-    ensure_cert()
-    # server
-    holder = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    holder.bind(("127.0.0.1", 0)); port = holder.getsockname()[1]; holder.close()
-    ready, stop = threading.Event(), threading.Event()
-    th = threading.Thread(target=sink_server, args=(port, ready, stop), daemon=True)
-    th.start(); ready.wait(5)
+class Relay:
+    """Forwards every connection to the server and logs each chunk: (time, client port, direction, bytes)."""
 
-    # pools + award schedule (SET BY US -- not recovered from capture)
+    def __init__(self, server_port):
+        self.server_port, self.log, self.lock = server_port, [], threading.Lock()
+        self.listener = socket.create_server(("127.0.0.1", 0)); self.port = self.listener.getsockname()[1]
+        threading.Thread(target=self._accept, daemon=True).start()
+
+    def _accept(self):
+        while True:
+            try:
+                client, address = self.listener.accept()
+            except OSError:
+                return
+            server = socket.create_connection(("127.0.0.1", self.server_port))
+            for s in (client, server):
+                s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            for src, dst, direction in ((client, server, "c2s"), (server, client, "s2c")):
+                threading.Thread(target=self._pump, args=(src, dst, direction, address[1]), daemon=True).start()
+
+    def _pump(self, src, dst, direction, client_port):
+        try:
+            while True:
+                data = src.recv(65535)
+                if not data:
+                    break
+                with self.lock:
+                    self.log.append((time.time(), client_port, direction, data))
+                dst.sendall(data)
+        except OSError:
+            pass
+        try:
+            dst.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass
+
+
+def write_pcap(path, log, server_port):
+    """One IPv4/TCP packet per logged chunk (link type RAW)."""
+    ip = socket.inet_aton("127.0.0.1"); seq = defaultdict(lambda: 1000)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 101))
+        for t, port, direction, data in sorted(log, key=lambda x: x[0]):
+            up = direction == "c2s"; src, dst = (port, server_port) if up else (server_port, port)
+            mine, other = (port, direction), (port, "s2c" if up else "c2s")
+            tcp = struct.pack("!HHIIBBHHH", src, dst, seq[mine], seq[other], 0x50, 0x18, 65535, 0, 0) + data
+            tcp = tcp[:16] + struct.pack("!H", _tcp_checksum(ip, ip, tcp)) + tcp[18:]
+            head = struct.pack("!BBHHHBBH", 0x45, 0, 20 + len(tcp), 0, 0x4000, 64, 6, 0) + ip + ip
+            head = head[:10] + struct.pack("!H", _ip_checksum(head)) + head[12:]
+            seq[mine] += len(data); packet = head + tcp
+            f.write(struct.pack("<IIII", int(t), int(t % 1 * 1e6), len(packet), len(packet)) + packet)
+
+
+def read_capture(path, server_port):
+    """Client-side TLS records of every connection in the file: {client port: [(time, content type, bytes)]}."""
+    raw = open(path, "rb").read(); at = 24; chunks = defaultdict(list)
+    while at < len(raw):
+        sec, usec, size, _ = struct.unpack("<IIII", raw[at:at + 16]); packet = raw[at + 16:at + 16 + size]; at += 16 + size
+        src, dst = struct.unpack("!HH", packet[20:24])
+        if dst == server_port:
+            chunks[src].append((sec + usec / 1e6, packet[40:]))
+    records = {}
+    for port, parts in chunks.items():
+        buf, out = b"", []
+        for t, data in parts:
+            buf += data
+            while len(buf) >= 5 and len(buf) >= 5 + int.from_bytes(buf[3:5], "big"):
+                n = 5 + int.from_bytes(buf[3:5], "big"); out.append((t, buf[0], n)); buf = buf[n:]
+        records[port] = out
+    return records
+
+
+def run(tick):
+    ensure_cert(); stop = threading.Event()
+    listener = socket.create_server(("127.0.0.1", 0)); server_port = listener.getsockname()[1]
+    threading.Thread(target=controller_sink, args=(listener, stop), daemon=True).start()
+    relay = Relay(server_port)
+
     rng = np.random.default_rng(0)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
-    pool_sched = {k: np.array([(w % K) == k for w in range(W)]) for k in range(K)}  # distinct per pool (set by us)
-    soc = rng.uniform(0.4, 1.0, M)                                    # per-DER state of charge
+    awarded = {k: [(w % K) == k for w in range(W)] for k in range(K)}
+    soc = rng.uniform(0.4, 1.0, M)
 
-    # M real TLS client connections (one per DER)
-    cctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-    cctx.check_hostname = False; cctx.verify_mode = ssl.CERT_NONE
-    conns, ports = [], []
-    for i in range(M):
-        raw = socket.create_connection(("127.0.0.1", port))
-        tls = cctx.wrap_socket(raw, server_side=False)
-        conns.append(tls); ports.append(tls.getsockname()[1])
-    cipher = conns[0].cipher()[0]
-
-    events = []  # (t, der, window, wire_bytes)
-    t0 = time.time()
-    for w in range(W):
-        agc = 100.0 * (0.6 + 0.4 * np.sin(w))     # an aggregate AGC trajectory
-        for _ in range(TICKS_PER_WINDOW):
-            for i in range(M):
-                active = pool_sched[pools[i]][w]
-                if not active:
-                    continue
-                # A1a: central per-DER disaggregation (value computed; size is the fixed setpoint record)
-                _sp = soc_equalizing_setpoints(agc, soc[pools == pools[i]])
-                try:
-                    conns[i].sendall(SETPOINT)                # A1b: real per-DER TLS record
-                    events.append((time.time() - t0, i, w, len(SETPOINT) + OVH))
-                except OSError:
-                    pass
-            time.sleep(TICK)
-
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+    conns = [ctx.wrap_socket(socket.create_connection(("127.0.0.1", relay.port))) for _ in range(M)]
     for c in conns:
-        try: c.close()
-        except OSError: pass
-    stop.set(); th.join(timeout=3)
-    return cipher, events, pools.tolist(), ports
+        c.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    ports = [c.getsockname()[1] for c in conns]; tls = (conns[0].version(), conns[0].cipher()[0])
+    time.sleep(0.5)
+
+    sent, start = [], time.time()                       # (time, DER, window, setpoint)
+    for w in range(W):
+        agc = 100.0 * (0.6 + 0.4 * np.sin(w))
+        for n in range(TICKS_PER_WINDOW):
+            time.sleep(max(0.0, start + (w * TICKS_PER_WINDOW + n) * tick - time.time()))
+            for i in range(M):
+                if not awarded[pools[i]][w]:
+                    continue
+                members = np.flatnonzero(pools == pools[i])
+                setpoint = float(soc_equalizing_setpoints(agc, soc[members])[list(members).index(i)])
+                conns[i].sendall(modbus_write(len(sent) + 1, setpoint)); sent.append((time.time(), i, w, round(setpoint, 2)))
+    time.sleep(1.0)
+    for c in conns:
+        c.close()
+    time.sleep(0.5); stop.set(); relay.listener.close(); listener.close()
+    return tls, relay, ports, pools.tolist(), sent, start
 
 
-def summarize(cipher, events, pools, ports):
-    ev = np.array([(e[0], e[1], e[2], e[3]) for e in events], dtype=float)
-    per_der_counts = {}
-    for i in range(M):
-        rows = ev[ev[:, 1] == i]
-        # per-window command count for this DER (the observable the Section 8 attack uses)
-        counts = [int(np.sum((rows[:, 2] == w))) for w in range(W)]
-        per_der_counts[i] = counts
-    # realized inter-record interval on one busy DER (real timing, compressed)
-    busy = max(range(M), key=lambda i: len(ev[ev[:, 1] == i]))
-    bt = np.sort(ev[ev[:, 1] == busy][:, 0])
-    iri = np.diff(bt)
+def summarize(tls, ports, pools, sent, start, records, tick):
+    commands = {i: [r for r in records[p] if r[1] == 23 and r[2] == RECORD] for i, p in enumerate(ports)}
+    def window(t):
+        return int((t - start + 0.4 * tick) // (TICKS_PER_WINDOW * tick))
+    captured = {i: [sum(window(r[0]) == w for r in commands[i]) for w in range(W)] for i in range(M)}
+    logged = {i: [sum(s[1] == i and s[2] == w for s in sent) for w in range(W)] for i in range(M)}
+    gaps = [b[0] - a[0] for i in range(M) for a, b in zip(commands[i], commands[i][1:]) if b[0] - a[0] < 1.5 * tick]
     return {
-        "cipher": cipher, "n_DER_streams": M, "n_pools_set": K, "windows": W,
-        "total_records": len(events),
-        "distinct_source_ports": len(set(ports)),     # A1d: per-DER flows separable
-        "per_der_window_command_counts": per_der_counts,
-        "realized_inter_record_s_median": round(float(np.median(iri)), 4) if len(iri) else None,
-        "tick_nominal_s": 4.0, "tick_compressed_s": TICK,
-        "wire_bytes_per_setpoint": len(SETPOINT) + OVH,
-        "pools_set_by_us": pools,
-        "scope": "A1 grounding only (real per-DER TLS command emission + cadence + per-flow separability). "
-                 "Co-membership NOT recovered here (set schedule -> tautology); stays Section 8 sim with A2/A3 argued.",
+        "tls_version": tls[0], "cipher": tls[1], "tick_s": tick, "windows": W, "ticks_per_window": TICKS_PER_WINDOW,
+        "DERs": M, "pools": pools, "connections_in_capture": len(records), "client_ports": ports,
+        "commands_sent": len(sent), "command_records_captured": sum(map(len, commands.values())),
+        "bytes_per_command_record": RECORD, "different_setpoints": len({s[3] for s in sent}),
+        "gap_between_commands_s": {"median": round(statistics.median(gaps), 4), "min": round(min(gaps), 4), "max": round(max(gaps), 4)},
+        "captured_commands_per_window": captured, "captured_equals_sent_in_every_window": captured == logged,
     }
 
 
 def main():
-    cipher, events, pools, ports = run()
-    summ = summarize(cipher, events, pools, ports)
-    json.dump(summ, open(os.path.join(RES, "pilot2p_hil.json"), "w"), indent=2)
-    print("=" * 74)
-    print(f"A1 HIL: real TLS disaggregation capture (cipher={cipher})")
-    print("=" * 74)
-    print(f"  per-DER TLS streams (separable flows): {summ['n_DER_streams']} "
-          f"(distinct source ports {summ['distinct_source_ports']})")
-    print(f"  total per-DER setpoint records emitted: {summ['total_records']}")
-    print(f"  realized inter-record interval (median): {summ['realized_inter_record_s_median']} s "
-          f"(nominal 4 s, compressed to {TICK} s)")
-    print(f"  per-DER per-window command counts (captured): active windows ~{TICKS_PER_WINDOW}, idle 0")
-    for i in range(min(M, 4)):
-        print(f"    DER{i} (pool {pools[i]}): {summ['per_der_window_command_counts'][i]}")
-    print("  -> A1a-d demonstrated in a running control loop; co-membership stays sim (anti-tautology).")
-    print(f"  saved -> {os.path.join(RES, 'pilot2p_hil.json')}")
+    tick = float(sys.argv[1]) if len(sys.argv) > 1 else TICK
+    out = os.path.join(HERE, "results") if tick == TICK else tempfile.mkdtemp(prefix="control_loop_")
+    tls, relay, ports, pools, sent, start = run(tick)
+    pcap = os.path.join(out, "control_loop_capture.pcap"); write_pcap(pcap, relay.log, relay.port)
+    summary = summarize(tls, ports, pools, sent, start, read_capture(pcap, relay.port), tick)
+    json.dump(summary, open(os.path.join(out, "pilot2p_hil.json"), "w"), indent=2)
+    print(f"control loop, {tick:g} s tick, {tls[0]} {tls[1]}")
+    print(f"  connections in the capture {summary['connections_in_capture']}, command records {summary['command_records_captured']} "
+          f"of {summary['commands_sent']} sent, {RECORD} bytes each, gap {summary['gap_between_commands_s']}")
+    for i in range(M):
+        print(f"  DER {i} (pool {pools[i]}): commands per window {summary['captured_commands_per_window'][i]}")
+    print(f"  captured counts equal the sent counts in every window: {summary['captured_equals_sent_in_every_window']}\n  -> {pcap}")
+    if not summary["captured_equals_sent_in_every_window"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

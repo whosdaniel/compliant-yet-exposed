@@ -15,7 +15,7 @@ ANTI-TAUTOLOGY DISCIPLINE (the repo's founding lesson, applied here):
 
 Channel params are grounded in REAL protocol sizes (Modbus WriteSingleRegister ADU = 12 B
 [spec], TLS1.3 AES-GCM record overhead = 22 B [measured], 2030.5 telemetry ≈ 200-600 B).
-  active (setpoint): frequent (~4 s), SMALL (~50 B).   idle (telemetry): rare (~30 s), LARGE (~400 B).
+  active (setpoint): frequent (~4 s), SMALL (34 B).   idle (telemetry): rare (~30 s), LARGE (~300 B).
 Observer (passive, per-DER link, encrypted): sees per-window packet COUNT and mean SIZE only.
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ import numpy as np
 from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import squareform, pdist
 from scipy.optimize import linear_sum_assignment
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
@@ -41,7 +42,7 @@ def gen(M=24, K=2, W=24, p_award=0.5, seed=0, same_windows=False, no_pools=False
         defense=None, dparam=0.0):
     """Per-DER × per-award-window observables (count, mean_size). Defenses perturb the
     ACTIVE windows to hide them. same_windows=function-only confound; no_pools=behavioural confound."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     if no_pools:
         # each DER has its OWN random award schedule (no pool structure)
         active = rng.random((M, W)) < p_award
@@ -159,7 +160,7 @@ def main():
     a_rand = []  # random-label control
     for s in range(SEEDS):
         feat, pools = gen(K=K, seed=s, W=24)
-        pred = cluster(feat, K); rng = np.random.default_rng(100 + s)
+        pred = cluster(feat, K); rng = np.random.default_rng(SEED_SHIFT + 100 + s)
         a_rand.append(accuracy(rng.permutation(pools), pred, K))
     m_rand, sd_rand = float(np.mean(a_rand)), float(np.std(a_rand))
     out["E2_function_separation"] = dict(

@@ -1,11 +1,41 @@
 {
+  "tls_version": "TLSv1.3",
   "cipher": "TLS_AES_256_GCM_SHA384",
-  "n_DER_streams": 8,
-  "n_pools_set": 2,
+  "tick_s": 4.0,
   "windows": 6,
-  "total_records": 240,
-  "distinct_source_ports": 8,
-  "per_der_window_command_counts": {
+  "ticks_per_window": 10,
+  "DERs": 8,
+  "pools": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "connections_in_capture": 8,
+  "client_ports": [
+    56009,
+    56011,
+    56013,
+    56015,
+    56017,
+    56019,
+    56021,
+    56023
+  ],
+  "commands_sent": 240,
+  "command_records_captured": 240,
+  "bytes_per_command_record": 34,
+  "different_setpoints": 24,
+  "gap_between_commands_s": {
+    "median": 4.0,
+    "min": 3.9948,
+    "max": 4.0047
+  },
+  "captured_commands_per_window": {
     "0": [
       10,
       0,
@@ -71,19 +101,5 @@
       10
     ]
   },
-  "realized_inter_record_s_median": 0.0245,
-  "tick_nominal_s": 4.0,
-  "tick_compressed_s": 0.02,
-  "wire_bytes_per_setpoint": 34,
-  "pools_set_by_us": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0,
-    1,
-    1
-  ],
-  "scope": "A1 grounding only (real per-DER TLS command emission + cadence + per-flow separability). Co-membership NOT recovered here (set schedule -> tautology); stays Section 8 sim with A2/A3 argued."
+  "captured_equals_sent_in_every_window": true
 }

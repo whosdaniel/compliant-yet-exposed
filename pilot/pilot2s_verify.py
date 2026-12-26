@@ -27,3 +27,5 @@ for r in pick:
           f"stored=({r['ari_oracle']},{r['ari_silK']},{r['khat']}) rerun=({n['ari_oracle']},{n['ari_silK']},{n['khat']}) "
           f"{'OK' if same else 'MISMATCH'}")
 print("determinism:", "ALL MATCH" if bad == 0 else f"{bad} MISMATCH")
+if bad or dup or expected != set(keys):
+    sys.exit("pilot2s_verify: the stored E8 runs are incomplete, duplicated, or not reproduced")

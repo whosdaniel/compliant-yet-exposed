@@ -1,20 +1,12 @@
 """
-pilot2q_defense_factorial.py — close the claim-evidence gap on the DEFENSE.
+pilot2q_defense_factorial.py — defense by attacker-feature factorial.
 
-WHY: the manuscript (§8.2/§9) asserts "constant cadence + fixed-size padding; both are
-required; either alone fails / demonstrably insufficient." But the original E3 defense sweep
-(pilot2_command_channel.py) only tested the COMBINED `pad` condition — it never measured
-cadence-alone or padding-alone separately. So "either alone fails" was reasoned, not measured.
+The defense sweep in pilot2_command_channel.py tests cadence and padding COMBINED (`pad`). This script measures
+them separately and together: {no defense, padding-only, cadence-only, both} x
+{count-only, size-only, count+size attacker} x {downlink-only model, bidirectional model}, with the ARI and its
+permutation-null 97.5th percentile, mean over 50 seeds, for every cell.
 
-This script measures it: a factorial of {no defense, padding-only, cadence-only, both} x
-{count-only, size-only, count+size attacker} x {downlink-only model, bidirectional model}.
-
-INTEGRITY (repo rule #1 — never tune to a desired result):
-  - report ARI + permutation-null 97.5th pct, mean over 50 seeds, for EVERY cell.
-  - whatever comes out stands. If cadence-alone closes the downlink channel, then "both
-    required" is wrong for the primary channel and the manuscript must say so.
-
-CRITICAL design point: what is the IDLE downlink packet?
+Design point: what is the IDLE downlink packet?
   The primary feature is the per-window DOWNLINK command count. The large ~300 B record is
   UPLINK telemetry; using it as the "idle downlink size" silently imports the bidirectional
   channel. So we run TWO transparent size models and report both:
@@ -31,6 +23,7 @@ import numpy as np
 from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import pdist
 from scipy.optimize import linear_sum_assignment
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
@@ -65,7 +58,7 @@ def ari(true, pred):
 
 def gen(size_model, defense, M=24, K=2, W=24, p=0.5, seed=0):
     """Per-DER x per-window (count, size). defense shapes the observable downlink stream."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     pool_sched = {k: (rng.random(W) < p) for k in range(K)}
     active = np.array([pool_sched[pools[i]] for i in range(M)])
@@ -107,7 +100,7 @@ def cell(size_model, defense, feat_name, K=2, W=24, p=0.5, seeds=SEEDS):
         c, sz, pools = gen(size_model, defense, K=K, W=W, p=p, seed=s)
         pred = cluster(feat_fn(c, sz), K)
         aris.append(ari(pools, pred))
-        rng = np.random.default_rng(9000 + s)
+        rng = np.random.default_rng(SEED_SHIFT + 9000 + s)
         for _ in range(NPERM // seeds + 1):
             null.append(ari(rng.permutation(pools), pred))
     return float(np.mean(aris)), float(np.std(aris)), float(np.percentile(null, 97.5))

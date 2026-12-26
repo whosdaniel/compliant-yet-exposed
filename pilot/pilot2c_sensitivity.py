@@ -1,8 +1,8 @@
 """
 pilot2c_sensitivity.py — robustness of co-membership recovery to BACKGROUND TRAFFIC /
-imperfect per-DER flow isolation. Addresses the limitation (manuscript §10): the clean per-DER model is an UPPER BOUND; a real passive observer must
-isolate the DER flow from co-located background traffic (streaming, other apps, shared CDN),
-and residual contamination lowers accuracy. Here we quantify that degradation.
+imperfect per-DER flow isolation. The clean per-DER model assumes perfect isolation. A real passive observer must
+isolate the DER flow from co-located background traffic (streaming, other apps, shared CDN), and residual
+contamination lowers accuracy. This script quantifies that degradation.
 
 Model (same channel params as pilot2_command_channel.py, real-measured sizes):
   active (regulation) window: frequent (~LAM_ACT pkts/win), small (~SZ_ACT B).
@@ -21,6 +21,7 @@ from scipy.optimize import linear_sum_assignment
 from pilot2i_metrics import ari as _ari   # chance-corrected metric (primary)
 
 from pilot2_command_channel import FEATURES  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 NORM = os.environ.get("CYE_BG_NORM", "window")   # "window" (published) or "der" (post hoc check)
 if NORM not in ("window", "der"):
     raise SystemExit(f"CYE_BG_NORM must be window or der, not {NORM!r}")
@@ -40,7 +41,7 @@ def accuracy(true, pred, K):
 def trial(phi, M=24, K=3, W=24, p=0.5, seed=0):
     """phi = fraction of the observed per-DER feature that is background/misattributed traffic,
     UNCORRELATED with the pool (imperfect flow isolation). phi=0 = clean model; phi=1 = no isolation."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     sched = {k: (rng.random(W) < p) for k in range(K)}            # distinct per-pool windows
     active = np.array([sched[pools[i]] for i in range(M)])         # M x W
@@ -75,7 +76,7 @@ def main():
     json.dump(out, open(os.path.join(RES, OUT), "w"), indent=2)
     print("\nchance: acc empirical floor (K=3) ~0.47; ARI null ~0")
     print("-> co-membership recovery degrades gracefully as background contamination grows;")
-    print("   the clean (beta=0) model is an upper bound, as stated honestly in the paper.")
+    print("   phi = 0 is the clean model with perfect flow isolation.")
     print(f"saved -> {RES}/{OUT}")
 
 if __name__ == "__main__":

@@ -14,12 +14,13 @@ from pilot2_command_channel import _z, cluster, accuracy, SEEDS
 from pilot2i_metrics import ari as _ari, pairwise_prf as _prf, perm_null as _perm
 
 from pilot2_command_channel import observed_features  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results")
 NPERM = 200
 
 
 def gen_drift(mode, K=5, M=30, W=128, p=0.5, corr=0.5, gamma=0.5, churn_rate=0.02, seed=0):
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     pools_true = pools.copy()
     active = np.zeros((M, W), dtype=bool)
@@ -57,7 +58,7 @@ def analyze_drift(mode, W, K=5, M=30):
         feat, true = gen_drift(mode, K=K, M=M, W=W, seed=s)
         pred = cluster(feat, K)
         oa.append(accuracy(true, pred, K)); orr.append(_ari(true, pred)); of.append(_prf(true, pred)[2])
-        rng = np.random.default_rng(20000 + s)
+        rng = np.random.default_rng(SEED_SHIFT + 20000 + s)
         na, nr = _perm(true, pred, K, rng, nperm=NPERM)
         pv = (np.sum(nr >= orr[-1]) + 1) / (NPERM + 1)
         p_ari.append(pv); sig.append(pv < 0.05)

@@ -3,9 +3,9 @@
 Tests the low-and-slow hypothesis: at the compounded-stress operating
 point (cross-pool corr 0.5, within-pool gamma 0.5, K=5), sweep the observation budget
 W = 4..128 and see whether chance-adjusted recovery (ARI) and per-realization significance rise
-with W (a patient attacker eventually wins) or stay pinned near the permutation-null floor (the
-stress regime is genuinely weak no matter how long you watch). Either answer is publishable and
-honest. Reuses the analyze() harness from pilot2i (ARI + permutation null + pairwise-F1).
+with W (a patient attacker eventually wins) or stay near the permutation-null floor (the stress
+regime is weak no matter how long you watch). Reuses the analyze() harness from pilot2i (ARI +
+permutation null + pairwise-F1).
 """
 from __future__ import annotations
 import json, os

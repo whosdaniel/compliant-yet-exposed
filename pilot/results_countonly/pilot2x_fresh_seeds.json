@@ -1,0 +1,1049 @@
+{
+ "outside_design": true,
+ "features": "count",
+ "grid_size": 80,
+ "seeds_e7": [
+  0,
+  49
+ ],
+ "seeds_further": [
+  50,
+  1549
+ ],
+ "e7": [
+  {
+   "label": "gamma=0.75 K=2",
+   "n": 50,
+   "ward_true_k": [
+    0.973588,
+    0.068425
+   ],
+   "ward_silhouette": [
+    0.973588,
+    0.068425
+   ],
+   "khat_mean": 2.0,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.83034,
+    "ari_reassigned": 0.913323,
+    "noise_frac": 0.125,
+    "deficit": [
+     0.143248,
+     0.035467
+    ],
+    "deficit_reassigned": [
+     0.060265,
+     0.03566
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.933155,
+    "ari_reassigned": 0.973323,
+    "noise_frac": 0.044167,
+    "deficit": [
+     0.040433,
+     0.021575
+    ],
+    "deficit_reassigned": [
+     0.000265,
+     0.016047
+    ]
+   },
+   "best": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.941849,
+    "ari_reassigned": 0.986934,
+    "noise_frac": 0.033333,
+    "deficit": [
+     0.031738,
+     0.017714
+    ],
+    "deficit_reassigned": [
+     -0.013346,
+     0.008038
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=2 ms=3 eom euclidean",
+    "ari": 0.908576,
+    "ari_reassigned": 0.979618,
+    "noise_frac": 0.055,
+    "deficit": [
+     0.065011,
+     0.025588
+    ],
+    "deficit_reassigned": [
+     -0.00603,
+     0.00849
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.941849,
+    "ari_reassigned": 0.986934,
+    "noise_frac": 0.033333,
+    "deficit": [
+     0.031738,
+     0.017714
+    ],
+    "deficit_reassigned": [
+     -0.013346,
+     0.008038
+    ]
+   },
+   "share_closed_by_best": 0.77844,
+   "share_closed_keeping_density": 0.546165,
+   "attribution": "default settings"
+  },
+  {
+   "label": "gamma=0.75 K=5",
+   "n": 50,
+   "ward_true_k": [
+    0.928541,
+    0.064618
+   ],
+   "ward_silhouette": [
+    0.909476,
+    0.10339
+   ],
+   "khat_mean": 5.06,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.395509,
+    "ari_reassigned": 0.38889,
+    "noise_frac": 0.21,
+    "deficit": [
+     0.513968,
+     0.033438
+    ],
+    "deficit_reassigned": [
+     0.520587,
+     0.034116
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.769547,
+    "ari_reassigned": 0.761511,
+    "noise_frac": 0.04,
+    "deficit": [
+     0.13993,
+     0.026353
+    ],
+    "deficit_reassigned": [
+     0.147966,
+     0.02866
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.868099,
+    "ari_reassigned": 0.9154,
+    "noise_frac": 0.061333,
+    "deficit": [
+     0.041378,
+     0.015855
+    ],
+    "deficit_reassigned": [
+     -0.005923,
+     0.014261
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 leaf euclidean",
+    "ari": 0.782229,
+    "ari_reassigned": 0.85966,
+    "noise_frac": 0.097333,
+    "deficit": [
+     0.127247,
+     0.021569
+    ],
+    "deficit_reassigned": [
+     0.049817,
+     0.022076
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.868099,
+    "ari_reassigned": 0.9154,
+    "noise_frac": 0.061333,
+    "deficit": [
+     0.041378,
+     0.015855
+    ],
+    "deficit_reassigned": [
+     -0.005923,
+     0.014261
+    ]
+   },
+   "share_closed_by_best": 0.919493,
+   "share_closed_keeping_density": 0.752422,
+   "attribution": "default settings"
+  },
+  {
+   "label": "gamma=0.5 K=2",
+   "n": 50,
+   "ward_true_k": [
+    0.656204,
+    0.235676
+   ],
+   "ward_silhouette": [
+    0.569969,
+    0.312906
+   ],
+   "khat_mean": 3.82,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.07701,
+    "ari_reassigned": 0.181649,
+    "noise_frac": 0.848333,
+    "deficit": [
+     0.492959,
+     0.043147
+    ],
+    "deficit_reassigned": [
+     0.38832,
+     0.052445
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.351299,
+    "ari_reassigned": 0.433496,
+    "noise_frac": 0.3825,
+    "deficit": [
+     0.21867,
+     0.04117
+    ],
+    "deficit_reassigned": [
+     0.136473,
+     0.047628
+    ]
+   },
+   "best": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.371263,
+    "ari_reassigned": 0.468028,
+    "noise_frac": 0.2775,
+    "deficit": [
+     0.198706,
+     0.039693
+    ],
+    "deficit_reassigned": [
+     0.101941,
+     0.044681
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=2 ms=3 eom euclidean",
+    "ari": 0.26401,
+    "ari_reassigned": 0.462314,
+    "noise_frac": 0.4175,
+    "deficit": [
+     0.305959,
+     0.039496
+    ],
+    "deficit_reassigned": [
+     0.107655,
+     0.042819
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=4 ms=1 leaf euclidean",
+    "ari": 0.370793,
+    "ari_reassigned": 0.473505,
+    "noise_frac": 0.288333,
+    "deficit": [
+     0.199176,
+     0.040999
+    ],
+    "deficit_reassigned": [
+     0.096464,
+     0.044794
+    ]
+   },
+   "share_closed_by_best": 0.596912,
+   "share_closed_keeping_density": 0.379342,
+   "attribution": "density-based clustering"
+  },
+  {
+   "label": "gamma=0.5 K=5",
+   "n": 50,
+   "ward_true_k": [
+    0.376354,
+    0.146642
+   ],
+   "ward_silhouette": [
+    0.314977,
+    0.152917
+   ],
+   "khat_mean": 9.24,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.012048,
+    "ari_reassigned": 0.009479,
+    "noise_frac": 0.966667,
+    "deficit": [
+     0.302929,
+     0.02259
+    ],
+    "deficit_reassigned": [
+     0.305498,
+     0.022438
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.188371,
+    "ari_reassigned": 0.16351,
+    "noise_frac": 0.384667,
+    "deficit": [
+     0.126606,
+     0.023119
+    ],
+    "deficit_reassigned": [
+     0.151467,
+     0.023793
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.258476,
+    "ari_reassigned": 0.306235,
+    "noise_frac": 0.282,
+    "deficit": [
+     0.056501,
+     0.016766
+    ],
+    "deficit_reassigned": [
+     0.008742,
+     0.019449
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=2 ms=3 eom euclidean",
+    "ari": 0.140253,
+    "ari_reassigned": 0.203668,
+    "noise_frac": 0.414,
+    "deficit": [
+     0.174724,
+     0.020901
+    ],
+    "deficit_reassigned": [
+     0.111309,
+     0.024063
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=2 ms=1 leaf manhattan",
+    "ari": 0.196031,
+    "ari_reassigned": 0.324676,
+    "noise_frac": 0.290667,
+    "deficit": [
+     0.118946,
+     0.019988
+    ],
+    "deficit_reassigned": [
+     -0.009699,
+     0.018041
+    ]
+   },
+   "share_closed_by_best": 0.813484,
+   "share_closed_keeping_density": 0.423218,
+   "attribution": "density-based clustering"
+  },
+  {
+   "label": "mild K2 (corr0.5, g0.75, W16, K2)",
+   "n": 50,
+   "ward_true_k": [
+    0.769093,
+    0.176194
+   ],
+   "ward_silhouette": [
+    0.664665,
+    0.311484
+   ],
+   "khat_mean": 4.0,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.269103,
+    "ari_reassigned": 0.423236,
+    "noise_frac": 0.631667,
+    "deficit": [
+     0.395562,
+     0.04771
+    ],
+    "deficit_reassigned": [
+     0.241429,
+     0.059201
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.552531,
+    "ari_reassigned": 0.682073,
+    "noise_frac": 0.2875,
+    "deficit": [
+     0.112134,
+     0.03865
+    ],
+    "deficit_reassigned": [
+     -0.017408,
+     0.042242
+    ]
+   },
+   "best": {
+    "setting": "mcs=5 ms=1 eom manhattan",
+    "ari": 0.560141,
+    "ari_reassigned": 0.737495,
+    "noise_frac": 0.246667,
+    "deficit": [
+     0.104524,
+     0.043559
+    ],
+    "deficit_reassigned": [
+     -0.07283,
+     0.041953
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 eom euclidean",
+    "ari": 0.484133,
+    "ari_reassigned": 0.714475,
+    "noise_frac": 0.308333,
+    "deficit": [
+     0.180533,
+     0.042949
+    ],
+    "deficit_reassigned": [
+     -0.04981,
+     0.043171
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=5 ms=1 eom manhattan",
+    "ari": 0.560141,
+    "ari_reassigned": 0.737495,
+    "noise_frac": 0.246667,
+    "deficit": [
+     0.104524,
+     0.043559
+    ],
+    "deficit_reassigned": [
+     -0.07283,
+     0.041953
+    ]
+   },
+   "share_closed_by_best": 0.735758,
+   "share_closed_keeping_density": 0.543604,
+   "attribution": "density-based clustering"
+  },
+  {
+   "label": "mild K5 (corr0.5, g0.75, W16, K5)",
+   "n": 50,
+   "ward_true_k": [
+    0.609657,
+    0.167016
+   ],
+   "ward_silhouette": [
+    0.460542,
+    0.194296
+   ],
+   "khat_mean": 6.84,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.096645,
+    "ari_reassigned": 0.104299,
+    "noise_frac": 0.699333,
+    "deficit": [
+     0.363898,
+     0.028862
+    ],
+    "deficit_reassigned": [
+     0.356243,
+     0.029439
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.306289,
+    "ari_reassigned": 0.299894,
+    "noise_frac": 0.228667,
+    "deficit": [
+     0.154254,
+     0.029192
+    ],
+    "deficit_reassigned": [
+     0.160649,
+     0.028721
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.446625,
+    "ari_reassigned": 0.534981,
+    "noise_frac": 0.224667,
+    "deficit": [
+     0.013917,
+     0.025498
+    ],
+    "deficit_reassigned": [
+     -0.074439,
+     0.029143
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 leaf euclidean",
+    "ari": 0.32501,
+    "ari_reassigned": 0.458214,
+    "noise_frac": 0.381333,
+    "deficit": [
+     0.135532,
+     0.024997
+    ],
+    "deficit_reassigned": [
+     0.002328,
+     0.027322
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=2 ms=1 leaf euclidean",
+    "ari": 0.353611,
+    "ari_reassigned": 0.540536,
+    "noise_frac": 0.281333,
+    "deficit": [
+     0.106932,
+     0.02296
+    ],
+    "deficit_reassigned": [
+     -0.079994,
+     0.023382
+    ]
+   },
+   "share_closed_by_best": 0.961756,
+   "share_closed_keeping_density": 0.627555,
+   "attribution": "default settings"
+  }
+ ],
+ "further": [
+  {
+   "label": "gamma=0.75 K=2",
+   "n": 1500,
+   "ward_true_k": [
+    0.966222,
+    0.080204
+   ],
+   "ward_silhouette": [
+    0.9657,
+    0.082349
+   ],
+   "khat_mean": 2.008667,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.829319,
+    "ari_reassigned": 0.938651,
+    "noise_frac": 0.106667,
+    "deficit": [
+     0.136381,
+     0.005877
+    ],
+    "deficit_reassigned": [
+     0.027048,
+     0.004698
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.940613,
+    "ari_reassigned": 0.972669,
+    "noise_frac": 0.027306,
+    "deficit": [
+     0.025087,
+     0.002988
+    ],
+    "deficit_reassigned": [
+     -0.006969,
+     0.002469
+    ]
+   },
+   "best": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.940613,
+    "ari_reassigned": 0.972669,
+    "noise_frac": 0.027306,
+    "deficit": [
+     0.025087,
+     0.002988
+    ],
+    "deficit_reassigned": [
+     -0.006969,
+     0.002469
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 eom euclidean",
+    "ari": 0.905643,
+    "ari_reassigned": 0.970454,
+    "noise_frac": 0.049472,
+    "deficit": [
+     0.060057,
+     0.003772
+    ],
+    "deficit_reassigned": [
+     -0.004754,
+     0.002551
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.940461,
+    "ari_reassigned": 0.973156,
+    "noise_frac": 0.025861,
+    "deficit": [
+     0.025239,
+     0.002951
+    ],
+    "deficit_reassigned": [
+     -0.007456,
+     0.002384
+    ]
+   },
+   "share_closed_by_best": 0.816052,
+   "share_closed_keeping_density": 0.559638,
+   "attribution": "default settings"
+  },
+  {
+   "label": "gamma=0.75 K=5",
+   "n": 1500,
+   "ward_true_k": [
+    0.932899,
+    0.078463
+   ],
+   "ward_silhouette": [
+    0.905676,
+    0.115004
+   ],
+   "khat_mean": 4.981333,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.438572,
+    "ari_reassigned": 0.424668,
+    "noise_frac": 0.176178,
+    "deficit": [
+     0.467104,
+     0.005598
+    ],
+    "deficit_reassigned": [
+     0.481008,
+     0.005877
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.783316,
+    "ari_reassigned": 0.786207,
+    "noise_frac": 0.026933,
+    "deficit": [
+     0.12236,
+     0.004936
+    ],
+    "deficit_reassigned": [
+     0.119469,
+     0.005072
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.875751,
+    "ari_reassigned": 0.914474,
+    "noise_frac": 0.0532,
+    "deficit": [
+     0.029925,
+     0.002924
+    ],
+    "deficit_reassigned": [
+     -0.008798,
+     0.002887
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 leaf euclidean",
+    "ari": 0.792265,
+    "ari_reassigned": 0.87762,
+    "noise_frac": 0.103244,
+    "deficit": [
+     0.113411,
+     0.003583
+    ],
+    "deficit_reassigned": [
+     0.028056,
+     0.003388
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.875751,
+    "ari_reassigned": 0.914474,
+    "noise_frac": 0.0532,
+    "deficit": [
+     0.029925,
+     0.002924
+    ],
+    "deficit_reassigned": [
+     -0.008798,
+     0.002887
+    ]
+   },
+   "share_closed_by_best": 0.935935,
+   "share_closed_keeping_density": 0.757204,
+   "attribution": "default settings"
+  },
+  {
+   "label": "gamma=0.5 K=2",
+   "n": 1500,
+   "ward_true_k": [
+    0.6427,
+    0.233661
+   ],
+   "ward_silhouette": [
+    0.555763,
+    0.303975
+   ],
+   "khat_mean": 3.832667,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.104715,
+    "ari_reassigned": 0.214063,
+    "noise_frac": 0.818139,
+    "deficit": [
+     0.451048,
+     0.007411
+    ],
+    "deficit_reassigned": [
+     0.3417,
+     0.009223
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.385738,
+    "ari_reassigned": 0.497469,
+    "noise_frac": 0.3525,
+    "deficit": [
+     0.170025,
+     0.007288
+    ],
+    "deficit_reassigned": [
+     0.058294,
+     0.008163
+    ]
+   },
+   "best": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.396901,
+    "ari_reassigned": 0.52029,
+    "noise_frac": 0.286,
+    "deficit": [
+     0.158862,
+     0.006895
+    ],
+    "deficit_reassigned": [
+     0.035473,
+     0.00743
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=2 ms=3 eom euclidean",
+    "ari": 0.284837,
+    "ari_reassigned": 0.500929,
+    "noise_frac": 0.400778,
+    "deficit": [
+     0.270926,
+     0.00694
+    ],
+    "deficit_reassigned": [
+     0.054834,
+     0.007361
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.396901,
+    "ari_reassigned": 0.52029,
+    "noise_frac": 0.286,
+    "deficit": [
+     0.158862,
+     0.006895
+    ],
+    "deficit_reassigned": [
+     0.035473,
+     0.00743
+    ]
+   },
+   "share_closed_by_best": 0.647794,
+   "share_closed_keeping_density": 0.399341,
+   "attribution": "density-based clustering"
+  },
+  {
+   "label": "gamma=0.5 K=5",
+   "n": 1500,
+   "ward_true_k": [
+    0.400903,
+    0.143883
+   ],
+   "ward_silhouette": [
+    0.319557,
+    0.14102
+   ],
+   "khat_mean": 9.547333,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.021514,
+    "ari_reassigned": 0.027639,
+    "noise_frac": 0.921267,
+    "deficit": [
+     0.298043,
+     0.003662
+    ],
+    "deficit_reassigned": [
+     0.291918,
+     0.003775
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.19371,
+    "ari_reassigned": 0.169082,
+    "noise_frac": 0.309644,
+    "deficit": [
+     0.125847,
+     0.003753
+    ],
+    "deficit_reassigned": [
+     0.150476,
+     0.003794
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.272456,
+    "ari_reassigned": 0.316581,
+    "noise_frac": 0.280156,
+    "deficit": [
+     0.047101,
+     0.003237
+    ],
+    "deficit_reassigned": [
+     0.002977,
+     0.00353
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 leaf euclidean",
+    "ari": 0.156634,
+    "ari_reassigned": 0.218517,
+    "noise_frac": 0.477689,
+    "deficit": [
+     0.162923,
+     0.003412
+    ],
+    "deficit_reassigned": [
+     0.10104,
+     0.003909
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=2 ms=1 leaf euclidean",
+    "ari": 0.238165,
+    "ari_reassigned": 0.327012,
+    "noise_frac": 0.247067,
+    "deficit": [
+     0.081393,
+     0.003236
+    ],
+    "deficit_reassigned": [
+     -0.007455,
+     0.003194
+    ]
+   },
+   "share_closed_by_best": 0.841966,
+   "share_closed_keeping_density": 0.453357,
+   "attribution": "default settings"
+  },
+  {
+   "label": "mild K2 (corr0.5, g0.75, W16, K2)",
+   "n": 1500,
+   "ward_true_k": [
+    0.784552,
+    0.216997
+   ],
+   "ward_silhouette": [
+    0.71689,
+    0.293977
+   ],
+   "khat_mean": 3.379333,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.349856,
+    "ari_reassigned": 0.541178,
+    "noise_frac": 0.530972,
+    "deficit": [
+     0.367034,
+     0.007542
+    ],
+    "deficit_reassigned": [
+     0.175712,
+     0.009213
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.597777,
+    "ari_reassigned": 0.735958,
+    "noise_frac": 0.238333,
+    "deficit": [
+     0.119113,
+     0.006085
+    ],
+    "deficit_reassigned": [
+     -0.019068,
+     0.006219
+    ]
+   },
+   "best": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.604224,
+    "ari_reassigned": 0.748702,
+    "noise_frac": 0.213806,
+    "deficit": [
+     0.112666,
+     0.005944
+    ],
+    "deficit_reassigned": [
+     -0.031812,
+     0.005926
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 eom euclidean",
+    "ari": 0.513274,
+    "ari_reassigned": 0.741982,
+    "noise_frac": 0.297139,
+    "deficit": [
+     0.203616,
+     0.006476
+    ],
+    "deficit_reassigned": [
+     -0.025092,
+     0.006318
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=4 ms=1 eom euclidean",
+    "ari": 0.604224,
+    "ari_reassigned": 0.748702,
+    "noise_frac": 0.213806,
+    "deficit": [
+     0.112666,
+     0.005944
+    ],
+    "deficit_reassigned": [
+     -0.031812,
+     0.005926
+    ]
+   },
+   "share_closed_by_best": 0.693037,
+   "share_closed_keeping_density": 0.445239,
+   "attribution": "density-based clustering"
+  },
+  {
+   "label": "mild K5 (corr0.5, g0.75, W16, K5)",
+   "n": 1500,
+   "ward_true_k": [
+    0.627121,
+    0.171913
+   ],
+   "ward_silhouette": [
+    0.525419,
+    0.204425
+   ],
+   "khat_mean": 7.11,
+   "default": {
+    "setting": "mcs=5 ms=None eom euclidean",
+    "ari": 0.099542,
+    "ari_reassigned": 0.10218,
+    "noise_frac": 0.721467,
+    "deficit": [
+     0.425877,
+     0.00523
+    ],
+    "deficit_reassigned": [
+     0.423238,
+     0.00531
+    ]
+   },
+   "min_samples_1": {
+    "setting": "mcs=5 ms=1 eom euclidean",
+    "ari": 0.344506,
+    "ari_reassigned": 0.326848,
+    "noise_frac": 0.220933,
+    "deficit": [
+     0.180913,
+     0.004971
+    ],
+    "deficit_reassigned": [
+     0.198571,
+     0.005075
+    ]
+   },
+   "best": {
+    "setting": "mcs=3 ms=1 leaf euclidean",
+    "ari": 0.451204,
+    "ari_reassigned": 0.53886,
+    "noise_frac": 0.240422,
+    "deficit": [
+     0.074215,
+     0.004206
+    ],
+    "deficit_reassigned": [
+     -0.013441,
+     0.004502
+    ]
+   },
+   "best_keeping_density": {
+    "setting": "mcs=3 ms=3 leaf euclidean",
+    "ari": 0.328946,
+    "ari_reassigned": 0.44394,
+    "noise_frac": 0.361756,
+    "deficit": [
+     0.196472,
+     0.004398
+    ],
+    "deficit_reassigned": [
+     0.081478,
+     0.004858
+    ]
+   },
+   "best_reassigned": {
+    "setting": "mcs=2 ms=1 leaf manhattan",
+    "ari": 0.37717,
+    "ari_reassigned": 0.544404,
+    "noise_frac": 0.252622,
+    "deficit": [
+     0.148249,
+     0.004604
+    ],
+    "deficit_reassigned": [
+     -0.018985,
+     0.004438
+    ]
+   },
+   "share_closed_by_best": 0.825736,
+   "share_closed_keeping_density": 0.538665,
+   "attribution": "density-based clustering"
+  }
+ ]
+}

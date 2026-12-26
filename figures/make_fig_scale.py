@@ -1,6 +1,6 @@
 """make_fig_scale.py — E8 scale figure (revision R1), achromatic journal style, sized for the page width.
 Three panels under adverse timing (c = 0.5, γ = 0.6), computed from the per-run E8 records (pilot2s_scale.jsonl) so
-every point is a mean with a ±1 SD band; nothing is hand-set beyond labels.
+every point is a mean, with a ±1 SD band except for estimated K in panel (c).
   (a) adding members: ARI vs DERs in the aggregation M with the pool count fixed (K = 2, 16, 64), true K,
       W = 96 (solid) and W = 24 (dashed)
   (b) adding pools: ARI vs the number of pools K at 768 DERs per pool (M = 768 K): true K at W = 96 and W = 24,

@@ -8,4 +8,5 @@ env/
 *.egg-info/
 .ipynb_checkpoints/
 .check/
+new_seeds/
 figures/figs/*.pdf

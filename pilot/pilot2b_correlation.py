@@ -1,18 +1,13 @@
 """
-pilot2b_correlation.py — REPRODUCIBLE generator for the award-timing correlation boundary
-(manuscript §8.4).
+pilot2b_correlation.py — award-timing correlation sweep, clustering accuracy only. The paper reports the ARI of
+this sweep, which comes from pilot2k_ari_curves.py and pilot2o_fig_ari.py.
 
-WHY THIS FILE EXISTS: this sweep's numbers were previously transcribed by hand into
-make_figures.py with NO generating script. That is a reproducibility gap (a reader cannot
-re-derive the curve). This script closes it: the §8.4 boundary is now produced from code.
+Co-membership recovery requires that pools have DISTINGUISHABLE award timing. As the award schedules across
+pools become correlated, the side-channel must decay to chance. The script sweeps an explicit correlation knob
+and reports mean +/- SD over many seeds.
 
-QUESTION: co-membership recovery requires that pools have DISTINGUISHABLE award timing.
-As the award schedules across pools become correlated, the side-channel must decay to chance.
-We sweep an explicit correlation knob and report mean +/- SD over many seeds.
-
-corr MECHANISM (interpolates the two E2 regimes of pilot2_command_channel.py):
-  pool 0 holds a base award schedule. For every other pool, each window's award equals
-  pool 0's with probability `corr` (shared/correlated) and is an independent draw otherwise.
+corr MECHANISM (interpolates the two E2 regimes of pilot2_command_channel.py): a Gaussian copula. Each pool's
+per-window latent mixes a shared draw and its own draw, and the window is awarded where the latent is high.
     corr = 0 -> independent per-pool schedules  == E2 "real" (distinct windows) -> acc -> 1
     corr = 1 -> all pools copy one schedule      == E2 "function-only" confound  -> acc -> chance
 Channel params and the clustering/accuracy machinery are imported from pilot2_command_channel
@@ -28,16 +23,17 @@ from pilot2_command_channel import (
 )
 
 from pilot2_command_channel import observed_features  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
 
 def gen_corr(corr, M=24, K=2, W=24, p_award=0.5, seed=0):
     """Per-DER x per-window observables (count, mean_size) with a controllable cross-pool
-    award-timing CORRELATION (Pearson rho between pool schedules = `corr`, via a Gaussian
+    award-timing CORRELATION (`corr` = correlation of the pools' latents in a Gaussian
     copula). Each pool's per-window activity latent g_k = sqrt(corr)*shared + sqrt(1-corr)*own;
     a window is active where g_k exceeds the p_award quantile. corr=0 -> independent schedules
     (E2 'real'); corr=1 -> all pools share one schedule (E2 'function-only') -> chance."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     thr = norm.ppf(1.0 - p_award)                        # active-window threshold (=0 at p_award=0.5)
     z_shared = rng.standard_normal(W)                    # latent common to all pools
@@ -60,7 +56,7 @@ def main():
     K = 2; chance = 1.0 / K
     out = []
     print("=" * 72)
-    print(f"PILOT 2b — award-timing correlation boundary (§8.4). chance = {chance}")
+    print(f"PILOT 2b — award-timing correlation sweep. chance = {chance}")
     print(f"Monte-Carlo: mean +/- SD over {SEEDS} seeds/point. corr 0=distinct .. 1=identical.")
     print("=" * 72)
     print(f"{'corr':>6} {'acc':>7} {'±sd':>7} {'±ci95':>7}")

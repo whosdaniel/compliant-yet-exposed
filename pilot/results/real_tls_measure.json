@@ -41,5 +41,5 @@
     "msgs": 32,
     "bytes": 7073
   },
-  "note": "real ssl TLS encryption of schema-serialized payloads; not a live-deployment capture"
+  "note": "real ssl TLS encryption of hand-built example messages; not a live-deployment capture"
 }

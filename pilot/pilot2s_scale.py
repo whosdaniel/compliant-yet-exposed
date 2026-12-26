@@ -33,6 +33,7 @@ MEM_BUDGET_GB = 34.0     # leave headroom on the 48 GB machine
 MAX_WORKERS = 16
 
 MS = [24 * 2 ** i for i in range(12)]                     # 24 .. 49152
+MS = [M for M in MS if M <= int(os.environ.get("CYE_E8_MAX_M", "49152"))]   # smaller grid for the repeat with new seeds
 KS = [2, 4, 8, 16, 32, 64]
 CONDS = {"favorable": (0.0, 1.0), "adverse": (0.5, 0.6)}  # (corr, gamma)
 

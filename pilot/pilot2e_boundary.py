@@ -1,11 +1,8 @@
 """
 pilot2e_boundary.py — consolidated BOUNDARY characterization (committed + JSON-saving).
 
-WHY: the magnitude needs to be
-reported as a BOUNDARY across all knobs, not the favorable corner. The independent re-audit had
-explored this in scratch scripts (adversarial_audit*.py) that only printed to stdout; this file
-supersedes them with a single reproducible generator that SAVES JSON, so figures and prose read
-from committed data (never hand-typed -- the lesson of the correlation-sweep gap).
+Reports recovery as a BOUNDARY across all knobs, from the favorable corner to compounded stress, with one
+generator that saves JSON, so figures and prose read from stored data.
 
 gen_joint UNIFIES the two single-knob generators: cross-pool award correlation (Gaussian copula,
 as pilot2b) AND within-pool schedule heterogeneity gamma (as pilot2d). corr=0, gamma=1 reproduces
@@ -29,6 +26,7 @@ from pilot2_command_channel import (
 )
 
 from pilot2_command_channel import observed_features  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
 
@@ -36,7 +34,7 @@ def gen_joint(corr=0.0, gamma=1.0, M=24, K=2, W=24, p_award=0.5, seed=0,
               lam_act=LAM_ACT, lam_idle=LAM_IDLE, sz_act=SZ_ACT):
     """Unified generator: cross-pool award correlation (copula) + within-pool heterogeneity gamma.
     corr=0, gamma=1 == headline E2-real (distinct, perfectly-synchronized pools)."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     thr = norm.ppf(1.0 - p_award)
     z_shared = rng.standard_normal(W)

@@ -1,12 +1,12 @@
 """
-real_tls_measure.py — REAL measurement (replaces spec-estimated size params).
+real_tls_measure.py — TLS record sizes for the simulation's size parameters.
 Measures *actual TLS-encrypted wire bytes* (via Python's real `ssl` MemoryBIO) for
-real-serialized protocol payloads (OpenADR 2.0b / IEEE 2030.5 XML via lxml; Modbus via pymodbus).
+hand-built, simplified examples of protocol messages (OpenADR 2.0b and IEEE 2030.5 style XML via lxml; a
+Modbus write request assembled byte by byte). The XML messages were not validated against the protocol schemas.
 
-HONEST SCOPE (label exactly): this is *real TLS encryption of representative,
-schema-structured protocol payloads* — NOT capture from a live deployed VTN (which would be
-illegal interception) and NOT pure spec-estimate. It grounds Pilot 2's size params in real
-serialized+encrypted bytes, and shows the idle-vs-event traffic-shape difference in real bytes.
+Scope: real TLS encryption of hand-built example messages on this machine; no deployed system is involved. It
+grounds the simulation's size parameters in real encrypted bytes and shows the idle-versus-event difference in
+traffic shape.
 """
 import ssl, json, os, socket, subprocess, tempfile
 from lxml import etree
@@ -24,7 +24,7 @@ def ensure_cert():
                     "-out", CERT, "-days", "1", "-nodes", "-subj", "/CN=localhost"],
                    check=True, capture_output=True)
 
-# ---------- real serialized protocol payloads ----------
+# ---------- hand-built example messages ----------
 NS = {None: "http://docs.oasis-open.org/ns/energyinterop/201110"}
 def _el(tag, text=None, n=0, children=None):
     e = etree.Element(tag); e.text = text
@@ -150,7 +150,7 @@ def main():
 
     out = dict(cipher=c.cipher()[0], tls_overhead_min_B=tls_overhead, message_sizes=sizes,
                idle_minute=idle, active_minute=active,
-               note="real ssl TLS encryption of schema-serialized payloads; not a live-deployment capture")
+               note="real ssl TLS encryption of hand-built example messages; not a live-deployment capture")
     json.dump(out, open(os.path.join(RES, "real_tls_measure.json"), "w"), indent=2)
     print(f"\nsaved -> {RES}/real_tls_measure.json")
     print("\nUPDATE to Pilot2 params: setpoint wire≈%dB, telemetry wire≈%dB, TLS overhead≈%dB"

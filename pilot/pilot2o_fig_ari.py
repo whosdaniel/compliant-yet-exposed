@@ -1,6 +1,6 @@
 """pilot2o_fig_ari.py -- ARI (chance-corrected) for the figure sweeps so the main figures can be
-re-plotted in the primary metric: E2 controls (Fig 5), defenses (Fig 6), and the c-sweep at three
-observation budgets (Fig 8). Lightweight: 50-seed ARI mean/SD, no permutation null (the null for ARI
+plotted in the primary metric: E2 controls (Fig. 5 and Table 2), the c-sweep at three observation budgets
+(Fig. 6), and defenses. Lightweight: 50-seed ARI mean/SD, no permutation null (the null for ARI
 is ~0 by construction). Saves results/pilot2o_fig_ari.json."""
 from __future__ import annotations
 import json, os
@@ -8,6 +8,7 @@ import numpy as np
 from pilot2_command_channel import gen, cluster, accuracy, SEEDS
 from pilot2i_metrics import ari, pairwise_prf
 from pilot2e_boundary import gen_joint
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results")
 
@@ -17,7 +18,7 @@ def curve(gen_fn, K, permute_label=False):
     for s in range(SEEDS):
         feat, true = gen_fn(s)
         pred = cluster(feat, K)
-        tgt = np.random.default_rng(900 + s).permutation(true) if permute_label else true
+        tgt = np.random.default_rng(SEED_SHIFT + 900 + s).permutation(true) if permute_label else true
         a.append(accuracy(tgt, pred, K)); r.append(ari(tgt, pred)); f.append(pairwise_prf(tgt, pred)[2])
     return {"acc": round(float(np.mean(a)), 6), "ari": round(float(np.mean(r)), 6),
             "ari_sd": round(float(np.std(r)), 6), "f1": round(float(np.mean(f)), 6)}

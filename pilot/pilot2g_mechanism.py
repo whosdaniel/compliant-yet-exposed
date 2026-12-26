@@ -30,6 +30,7 @@ from pilot2_command_channel import (
 )
 
 from pilot2_command_channel import observed_features  # amendment 1a: part (A) uses the observer feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
 
@@ -40,7 +41,7 @@ def cluster_feat(feat, K):
 
 def gen_raw(M=24, K=2, W=24, p_award=0.5, seed=0, same_fraction=False, sz_act=SZ_ACT):
     """Returns raw (count, size) M x W matrices + pool labels (pre-normalization)."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     if same_fraction:
         n_active = int(round(p_award * W))                       # every pool active in the SAME count
@@ -76,7 +77,7 @@ def main():
 
     def b_shuffle(s, K):
         c, z, p = gen_raw(seed=s, K=K)
-        rng = np.random.default_rng(10_000 + s)
+        rng = np.random.default_rng(SEED_SHIFT + 10_000 + s)
         for i in range(c.shape[0]):                              # per-DER window permutation (same for count&size)
             perm = rng.permutation(c.shape[1]); c[i] = c[i][perm]; z[i] = z[i][perm]
         return observed_features(_z(c), _z(z)), p

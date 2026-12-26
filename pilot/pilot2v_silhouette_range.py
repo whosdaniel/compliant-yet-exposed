@@ -30,6 +30,7 @@ from pilot2e_boundary import gen_joint
 from pilot2i_metrics import ari
 from pilot2r_unknown_k import ward_tree, KMAX_CAP, SIL_SUBSAMPLE
 from pilot2s_scale import CONDS, JSONL
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 EXT_CAP = 768
 TIERS = ((0, 6144, 6), (6144, 24576, 8), (24576, 10 ** 9, 1))   # [M_lo, M_hi), workers
@@ -79,7 +80,7 @@ def extend(r):
         idx = None
         S = squareform(pdist(feat, metric="euclidean"))
     else:
-        idx = np.sort(np.random.default_rng(10**6 + r["seed"]).choice(M, SIL_SUBSAMPLE, replace=False))
+        idx = np.sort(np.random.default_rng(SEED_SHIFT + 10**6 + r["seed"]).choice(M, SIL_SUBSAMPLE, replace=False))
         S = squareform(pdist(feat[idx], metric="euclidean"))
     sil = lambda lab: silhouette_score(S, lab if idx is None else lab[idx], metric="precomputed")
     s_ref = sil(lab0)

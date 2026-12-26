@@ -1,4 +1,4 @@
-"""make_fig_defense_factorial.py — Fig 6: defense x attacker-feature factorial (achromatic).
+"""make_fig_defense_factorial.py — Fig. 12: defense by attacker-feature factorial (achromatic).
 Reads pilot2q_defense_factorial.json (NOT hardcoded). Two STACKED panels (full width each, readable):
   top    = downlink command channel (primary): constant cadence alone closes it.
   bottom = bidirectional envelope: count and size each leak, so both are required.
@@ -53,7 +53,7 @@ for ax, model in zip(axes, ["downlink", "bidir"]):
         bars = ax.bar(x + (j - 1) * w, vals, w, color=col, label=flab, edgecolor=INK,
                       linewidth=0.7, hatch=hatch, zorder=3)
         for b, v in zip(bars, vals):
-            # label EVERY bar so a closed channel reads as a measured "0.00", not a missing/buggy gap
+            # label EVERY bar so a closed channel reads as a measured "0.00"
             yy = v + 0.02 if v >= 0.12 else nb + 0.03
             ax.text(b.get_x() + b.get_width() / 2, yy, f"{v:.2f}", ha="center", va="bottom",
                     fontsize=8, color=INK)

@@ -23,7 +23,7 @@ WHAT IS STILL MODELED (unchanged):
     of experimenter-scheduled pools would recover our own schedule = tautology. It is a traffic-shape grounding artifact only.
 """
 import ssl, socket, threading, time, struct, json, os, subprocess, tempfile
-import real_tls_measure as R  # reuse the real schema-serialized payloads
+import real_tls_measure as R  # reuse the hand-built example messages
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results"); os.makedirs(RES, exist_ok=True)

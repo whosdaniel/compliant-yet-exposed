@@ -22,6 +22,7 @@ import numpy as np
 from scipy.stats import norm
 from pilot2i_metrics import ari
 from pilot2s_scale import workers_for
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 
@@ -126,7 +127,7 @@ def unknown_k(configs):
 def _schedule_labels(M, K, W, seed, corr=0.0, p_award=0.5):
     """Replays pilot2e_boundary.gen_joint's RNG stream up to the pool schedules (identical draws)
     and labels each DER by its pool's award schedule, merging pools whose schedules coincide."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     thr = norm.ppf(1.0 - p_award)
     z_shared = rng.standard_normal(W)

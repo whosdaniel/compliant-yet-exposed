@@ -1,16 +1,14 @@
 """
 pilot2f_nuisance.py — realistic per-DER NUISANCE variance (model-realism stress).
 
-WHY: a key scientific objection to address:
-the headline model is a clean bimodal (every DER swings 120<->900 identically), so it injects NO
-competing within-class variance, which is why the count-contrast noise-stress stayed flat at 1.00.
+The headline model is a clean bimodal (every DER swings 120<->900 identically), so it injects NO
+competing within-class variance, which is why the count-contrast noise-stress stays flat at 1.00.
 This experiment adds realistic per-DER variation that does NOT cancel under z-normalization and
 asks whether pool recovery survives competing clutter.
 
-Two honest sub-points:
   (1) per-DER MAGNITUDE/offset heterogeneity (chatty vs quiet DERs) is removed by the per-DER
-      z-normalization (scale/shift invariant), so it cannot hurt -- this is the real reason the
-      count-contrast stress is flat, and it is a robustness property, not a flaw. We confirm it.
+      z-normalization (scale/shift invariant), so it cannot hurt, which is also why the
+      count-contrast stress is flat. The first sweep confirms it.
   (2) what genuinely competes is (a) per-DER RESPONSIVENESS spread (weak responders whose active
       windows barely rise above idle, lowering per-DER SNR) and (b) STRUCTURED (bursty,
       autocorrelated) per-DER background that can mimic the award cadence. We sweep both, and add a
@@ -27,6 +25,7 @@ from pilot2_command_channel import (
 )
 
 from pilot2_command_channel import observed_features  # amendment 1 feature switch
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 
 
@@ -36,7 +35,7 @@ def gen_nuisance(M=24, K=2, W=24, p_award=0.5, seed=0,
     bg: fraction mixed from a STRUCTURED (bursty) per-DER background with its own temporal pattern.
     mag_het: per-DER pure rate multiplier + size offset (lognormal); should be REMOVED by z-norm.
     kill_pool: no pool structure (control -- nuisance must not manufacture pools)."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     pool_sched = {k: (rng.random(W) < p_award) for k in range(K)}
     if kill_pool:

@@ -22,6 +22,7 @@ from sklearn.cluster import HDBSCAN
 from pilot2_command_channel import gen, SEEDS
 from pilot2e_boundary import gen_joint
 from pilot2i_metrics import ari
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 KMAX_CAP = 96          # candidate K upper cap (pre-registered)
@@ -45,7 +46,7 @@ def select_k_silhouette(feat, Z, seed):
         idx = None
         S = squareform(pdist(feat, metric="euclidean"))
     else:
-        idx = np.sort(np.random.default_rng(10**6 + seed).choice(M, SIL_SUBSAMPLE, replace=False))
+        idx = np.sort(np.random.default_rng(SEED_SHIFT + 10**6 + seed).choice(M, SIL_SUBSAMPLE, replace=False))
         S = squareform(pdist(feat[idx], metric="euclidean"))
     best_k, best_s = None, -np.inf
     for k in candidates(M):

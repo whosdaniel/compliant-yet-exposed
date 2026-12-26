@@ -1,12 +1,11 @@
 """
 pilot2i_metrics.py -- chance-adjusted + permutation-calibrated re-analysis of the headline and the
-boundary operating points. Addresses the point that optimal-assignment accuracy has
-an INFLATED 1/K baseline: the paper's own E6 no-structure floor is 0.59/0.47/0.39/0.32 for
-K=2/3/5/8, not 1/K = 0.50/0.33/0.20/0.125. Comparing a realistic operating point (0.45 at K=5)
-against 0.20 overstates the effect ~2x; against the correct empirical floor (0.39) it is ~1.15x.
+boundary operating points. Optimal-assignment accuracy has an empirical floor above 1/K: with no pool
+structure it averages 0.59/0.46/0.39/0.33 for K=2/3/5/8 (E6, downlink observer), against
+1/K = 0.50/0.33/0.20/0.125.
 
 Over the SAME generators (pilot2_command_channel.gen / pilot2e_boundary.gen_joint), this adds three
-things raw accuracy cannot give, so "above chance" is tested honestly:
+things raw accuracy cannot give:
   - ARI  (Adjusted Rand Index): chance-adjusted, ~0 under the null for ANY K, 1 at perfect.
   - pairwise co-membership precision/recall/F1: the attack's actual target ("are i,j co-members?").
   - a label-permutation null per realization: 97.5th-percentile null + permutation p-value for BOTH
@@ -20,6 +19,7 @@ import json, os
 import numpy as np
 from pilot2_command_channel import cluster, accuracy, gen, SEEDS
 from pilot2e_boundary import gen_joint
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results"); os.makedirs(RES, exist_ok=True)
 NPERM = 200
@@ -78,7 +78,7 @@ def analyze(gen_fn, K, label):
         pred = cluster(feat, K)
         oa = accuracy(true, pred, K); orr = ari(true, pred); _, _, of = pairwise_prf(true, pred)
         obs_acc.append(oa); obs_ari.append(orr); obs_f1.append(of)
-        rng = np.random.default_rng(10_000 + s)
+        rng = np.random.default_rng(SEED_SHIFT + 10_000 + s)
         na, nr = perm_null(true, pred, K, rng)
         null_acc95.append(np.percentile(na, 97.5)); null_ari95.append(np.percentile(nr, 97.5))
         p_acc.append((np.sum(na >= oa) + 1) / (NPERM + 1))
@@ -117,7 +117,7 @@ def main():
     json.dump(out, open(os.path.join(RES, "pilot2i_metrics.json"), "w"), indent=2)
     print(f"\nsaved -> {RES}/pilot2i_metrics.json")
     print("-> ARI is chance-adjusted (~0 under null for any K); pairwise-F1 = the co-membership target;")
-    print("   permutation p/null make 'above chance' honest vs the same-N,K floor (not 1/K).")
+    print("   permutation p/null compare each result with the floor at the same N and K.")
 
 
 if __name__ == "__main__":

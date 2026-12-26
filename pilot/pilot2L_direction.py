@@ -5,7 +5,7 @@ Models separate per-DER DOWNLINK command and UPLINK telemetry streams over the S
 (corr/gamma as pilot2e), then runs ARI + permutation null on feature subsets:
   downlink (cmd count+size) / uplink (tel count+size) / bidirectional / downlink-count-only / uplink-count-only
 
-Honest design: both per-DER directions are award-correlated in the model (telemetry, IF per-DER, is
+Design: both per-DER directions are award-correlated in the model (telemetry, IF per-DER, is
 also 4s during a regulation award per CAISO direct-telemetry). So the in-model question is narrow:
 does the DOWNLINK command stream alone (and its COUNT alone, no sizes) recover co-membership? If yes,
 the 'command-down' thesis stands for the per-DER observable. (Deployment note for the manuscript:
@@ -18,6 +18,7 @@ import numpy as np
 from scipy.stats import norm
 from pilot2_command_channel import _z, cluster, accuracy, SEEDS
 from pilot2i_metrics import analyze
+SEED_SHIFT = 10_000_000 * int(os.environ.get("CYE_SEED_SHIFT", "0"))  # 0: the stored results; n: the same experiment with new random numbers
 
 RES = os.environ.get("CYE_RESULTS") or os.path.join(os.path.dirname(__file__), "results")
 
@@ -27,7 +28,7 @@ SZ_CMD, SZ_TEL = 34.0, 341.0
 
 
 def gen_dir(feature, K=2, M=24, W=24, p_award=0.5, corr=0.0, gamma=1.0, seed=0):
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(SEED_SHIFT + seed)
     pools = np.array([i % K for i in range(M)]); rng.shuffle(pools)
     thr = norm.ppf(1.0 - p_award)
     z_shared = rng.standard_normal(W)
